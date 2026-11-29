@@ -49,7 +49,7 @@ a:hover { text-decoration: underline; }
 /* ===== HEADER ===== */
 .header {
   background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #1e1b4b 100%);
-  padding: 48px 24px 32px;
+  padding: 36px 24px 28px;
   text-align: center;
   border-bottom: 1px solid var(--border);
   position: relative;
@@ -58,22 +58,23 @@ a:hover { text-decoration: underline; }
 .header::before {
   content: '';
   position: absolute; inset: 0;
-  background: radial-gradient(ellipse at 30% 50%, rgba(124,109,240,.15) 0%, transparent 70%),
+  background: radial-gradient(ellipse at 30% 50%, rgba(124,109,240,.16) 0%, transparent 70%),
               radial-gradient(ellipse at 70% 50%, rgba(245,197,66,.08) 0%, transparent 70%);
   pointer-events: none;
 }
-.header h1 { font-size: 2.4rem; font-weight: 700; position: relative; }
+.header h1 { font-size: 2.2rem; font-weight: 700; position: relative; letter-spacing: -.01em; }
 .header h1 span { color: var(--accent2); }
-.header-sub { color: var(--text2); margin-top: 8px; font-size: 1rem; position: relative; }
+.header-sub { color: var(--text2); margin-top: 6px; font-size: .95rem; position: relative; }
 .currently-reading {
   display: inline-flex; align-items: center; gap: 8px;
   background: rgba(74,222,128,.12);
   border: 1px solid rgba(74,222,128,.25);
-  padding: 8px 20px;
+  padding: 7px 18px;
   border-radius: 999px;
-  margin-top: 16px;
-  font-size: .9rem;
+  margin-top: 14px;
+  font-size: .88rem;
   position: relative;
+  cursor: pointer;
 }
 .currently-reading .pulse {
   width: 8px; height: 8px;
@@ -87,8 +88,8 @@ a:hover { text-decoration: underline; }
 .nav {
   display: flex;
   justify-content: center;
-  gap: 4px;
-  padding: 16px 24px;
+  gap: 6px;
+  padding: 14px 24px;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
   flex-wrap: wrap;
@@ -97,64 +98,104 @@ a:hover { text-decoration: underline; }
   z-index: 100;
 }
 .nav-btn {
-  padding: 10px 24px;
+  padding: 8px 20px;
   border: 1px solid var(--border);
   background: transparent;
   color: var(--text2);
   border-radius: 999px;
   cursor: pointer;
-  font-size: .9rem;
+  font-size: .88rem;
   font-weight: 500;
   transition: all .2s;
 }
 .nav-btn:hover { border-color: var(--accent); color: var(--text); }
 .nav-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 .nav-btn[data-tab="fiction"].active { background: var(--fiction); border-color: var(--fiction); }
-.nav-btn[data-tab="nonfiction"].active { background: var(--nonfiction); border-color: var(--nonfiction); }
-.nav-btn[data-tab="spirituality"].active { background: var(--spirituality); border-color: var(--spirituality); color: #1a1a24; }
+.nav-btn[data-tab="nonfiction"].active { background: var(--nonfiction); border-color: var(--nonfiction); color: #0f172a; font-weight: 600; }
+.nav-btn[data-tab="spirituality"].active { background: var(--spirituality); border-color: var(--spirituality); color: #1a1a24; font-weight: 600; }
 
 /* ===== SEARCH & FILTERS ===== */
-.controls {
+.controls-wrap {
   max-width: 1400px;
   margin: 0 auto;
-  padding: 20px 24px 0;
+  padding: 18px 24px 0;
+}
+.controls {
   display: flex;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
   align-items: center;
 }
+.search-wrapper { position: relative; flex: 1; min-width: 240px; }
+.search-wrapper svg {
+  position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+  width: 18px; height: 18px; fill: var(--text2); pointer-events: none;
+}
 .search-box {
-  flex: 1; min-width: 250px;
+  width: 100%;
   padding: 10px 16px 10px 40px;
   background: var(--surface2);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   color: var(--text);
-  font-size: .95rem;
+  font-size: .92rem;
   outline: none;
   transition: border-color .2s;
 }
 .search-box:focus { border-color: var(--accent); }
-.search-wrapper { position: relative; flex: 1; min-width: 250px; }
-.search-wrapper svg {
-  position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
-  width: 18px; height: 18px; fill: var(--text2); pointer-events: none;
-}
 .filter-select {
-  padding: 10px 16px;
+  padding: 10px 14px;
   background: var(--surface2);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   color: var(--text);
-  font-size: .9rem;
+  font-size: .88rem;
   cursor: pointer;
   outline: none;
 }
+.filter-select:focus { border-color: var(--accent); }
+
+.quick-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 12px;
+}
+.chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 13px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text2);
+  font-size: .8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .2s;
+}
+.chip-btn:hover { border-color: var(--accent); color: var(--text); }
+.chip-btn.active {
+  background: rgba(124,109,240,.18);
+  border-color: var(--accent);
+  color: var(--accent2);
+  font-weight: 600;
+}
+.chip-btn.surprise {
+  margin-left: auto;
+  border-color: rgba(245,197,66,.35);
+  color: var(--gold);
+  background: rgba(245,197,66,.08);
+}
+.chip-btn.surprise:hover {
+  background: rgba(245,197,66,.16);
+  border-color: var(--gold);
+}
 .active-filters {
   display: flex; gap: 8px; flex-wrap: wrap;
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 8px 24px 0;
+  margin-top: 10px;
 }
 .filter-tag {
   display: inline-flex; align-items: center; gap: 6px;
@@ -163,7 +204,7 @@ a:hover { text-decoration: underline; }
   color: var(--accent2);
   padding: 4px 12px;
   border-radius: 999px;
-  font-size: .8rem;
+  font-size: .78rem;
   cursor: pointer;
   transition: all .2s;
 }
@@ -174,73 +215,34 @@ a:hover { text-decoration: underline; }
 .tab-content { display: none; }
 .tab-content.active { display: block; }
 
-/* ===== OVERVIEW STATS ===== */
+/* ===== STATS & INSIGHTS ===== */
 .overview-stats {
   max-width: 1400px;
-  margin: 24px auto 0;
+  margin: 22px auto 0;
   padding: 0 24px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
 }
 .stat-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 20px;
+  padding: 18px;
   text-align: center;
 }
-.stat-card .num {
-  font-size: 2rem;
-  font-weight: 700;
-  line-height: 1.2;
-}
+.stat-card .num { font-size: 1.9rem; font-weight: 700; line-height: 1.2; }
 .stat-card .label {
   color: var(--text2);
-  font-size: .8rem;
+  font-size: .76rem;
   text-transform: uppercase;
   letter-spacing: .05em;
   margin-top: 4px;
 }
-
-/* ===== INSIGHTS PANEL ===== */
-.insights-toggle-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  max-width: 1400px;
-  margin: 20px auto 0;
-  padding: 12px 24px;
-  background: linear-gradient(135deg, rgba(124,109,240,.08), rgba(167,139,250,.08));
-  border: 1px solid rgba(124,109,240,.25);
-  border-radius: var(--radius);
-  color: var(--accent2);
-  font-size: .95rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all .2s;
-  letter-spacing: .02em;
-}
-.insights-toggle-btn:hover {
-  background: linear-gradient(135deg, rgba(124,109,240,.15), rgba(167,139,250,.15));
-  border-color: var(--accent2);
-}
-.insights-toggle-btn .chevron {
-  display: inline-block;
-  transition: transform .3s ease;
-  font-size: .75rem;
-}
-.insights-toggle-btn.open .chevron {
-  transform: rotate(180deg);
-}
 .insights-panel {
   max-width: 1400px;
-  margin: 12px auto 24px;
+  margin: 20px auto 24px;
   padding: 0 24px;
-  display: none;
-}
-.insights-panel.visible {
-  display: block;
 }
 .insights-grid {
   display: grid;
@@ -254,8 +256,8 @@ a:hover { text-decoration: underline; }
   padding: 20px;
 }
 .insight-card h3 {
-  font-size: .95rem;
-  margin-bottom: 16px;
+  font-size: .9rem;
+  margin-bottom: 14px;
   color: var(--text2);
   text-transform: uppercase;
   letter-spacing: .04em;
@@ -267,257 +269,62 @@ a:hover { text-decoration: underline; }
   gap: 10px;
   margin-bottom: 10px;
   font-size: .85rem;
+  padding: 3px 4px;
+  border-radius: 6px;
+  transition: background .15s;
 }
+.bar-row.clickable { cursor: pointer; }
+.bar-row.clickable:hover { background: var(--surface2); }
 .bar-label { min-width: 120px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bar-track {
-  flex: 1; height: 6px;
+  flex: 1; height: 7px;
   background: var(--surface3);
-  border-radius: 3px;
+  border-radius: 4px;
   overflow: hidden;
 }
-.bar-fill { height: 100%; border-radius: 3px; transition: width .6s ease; }
-.bar-count { min-width: 28px; text-align: right; color: var(--text2); font-size: .8rem; }
+.bar-fill { height: 100%; border-radius: 4px; transition: width .5s ease; }
+.bar-count { min-width: 30px; text-align: right; color: var(--text2); font-size: .8rem; }
 
-/* ===== QUOTES MODAL ===== */
-.quotes-modal-header {
-  padding: 24px;
-  border-bottom: 1px solid var(--border);
+.highlight-list { display: flex; flex-direction: column; gap: 10px; }
+.highlight-item {
   display: flex;
-  gap: 16px;
+  justify-content: space-between;
   align-items: center;
-}
-.quotes-modal-icon {
-  font-size: 2.2rem;
-  line-height: 1;
-}
-.quotes-modal-title {
-  font-size: 1.3rem;
-  font-weight: 700;
-}
-.quotes-modal-author {
-  color: var(--text2);
-  font-size: .9rem;
-  margin-top: 2px;
-}
-.quotes-modal-body {
-  padding: 24px;
-  max-height: 70vh;
-  overflow-y: auto;
-}
-.quotes-list {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-.quote-item {
+  gap: 12px;
+  padding: 10px 12px;
   background: var(--surface2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 20px 20px 20px 28px;
-  position: relative;
-  transition: border-color .2s;
-}
-.quote-item:hover {
-  border-color: var(--accent);
-}
-.quote-item::before {
-  content: '\201C';
-  position: absolute;
-  top: 8px; left: 10px;
-  font-size: 2rem;
-  color: var(--gold);
-  opacity: .4;
-  font-family: Georgia, serif;
-  line-height: 1;
-}
-.quote-item-text {
-  font-size: .92rem;
-  color: var(--text);
-  line-height: 1.7;
-  font-style: italic;
-}
-@media (max-width: 768px) {
-  .quotes-modal-header { padding: 16px; }
-  .quotes-modal-body { padding: 16px; max-height: 65vh; }
-  .quotes-modal-title { font-size: 1.1rem; }
-  .quote-item { padding: 14px 14px 14px 22px; }
-  .quote-item-text { font-size: .85rem; }
-}
-@media (max-width: 480px) {
-  .quotes-modal-header { padding: 12px; gap: 10px; }
-  .quotes-modal-body { padding: 12px; }
-  .quotes-modal-title { font-size: 1rem; }
-  .quotes-modal-icon { font-size: 1.6rem; }
-}
-
-/* ===== PICKS FOR YOU ===== */
-.picks-toggle-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  max-width: 1400px;
-  margin: 16px auto 0;
-  padding: 12px 24px;
-  background: linear-gradient(135deg, rgba(245,197,66,.1), rgba(251,146,60,.1));
-  border: 1px solid rgba(245,197,66,.25);
-  border-radius: var(--radius);
-  color: var(--gold);
-  font-size: .95rem;
-  font-weight: 600;
+  border-radius: 8px;
+  font-size: .85rem;
   cursor: pointer;
-  transition: all .2s;
-  letter-spacing: .02em;
+  border: 1px solid transparent;
+  transition: border-color .15s;
 }
-.picks-toggle-btn:hover {
-  background: linear-gradient(135deg, rgba(245,197,66,.18), rgba(251,146,60,.18));
-  border-color: var(--gold);
-}
-.picks-toggle-btn .chevron {
-  display: inline-block;
-  transition: transform .3s ease;
-  font-size: .75rem;
-}
-.picks-toggle-btn.open .chevron {
-  transform: rotate(180deg);
-}
-.picks-panel {
-  max-width: 1400px;
-  margin: 12px auto 24px;
-  padding: 0 24px;
-  display: none;
-}
-.picks-panel.visible {
-  display: block;
-}
-.picks-header { margin-bottom: 20px; }
-.picks-title {
-  font-size: 1.4rem;
-  font-weight: 700;
-  margin-bottom: 6px;
-  background: linear-gradient(135deg, var(--gold), var(--orange));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-.picks-subtitle { color: var(--text2); font-size: .9rem; margin-bottom: 4px; }
-.picks-meta { color: var(--text2); font-size: .82rem; font-style: italic; opacity: .7; }
-.picks-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-  gap: 16px;
-  margin-bottom: 20px;
-}
-.pick-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 20px;
-  display: flex;
-  gap: 16px;
-  transition: border-color .2s, transform .2s;
-  position: relative;
-  overflow: hidden;
-}
-.pick-card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--gold), var(--orange));
-}
-.pick-card:hover {
-  border-color: var(--gold);
-  transform: translateY(-2px);
-}
-.pick-number {
-  font-size: 2rem;
-  font-weight: 800;
-  color: var(--gold);
-  opacity: .3;
-  line-height: 1;
-  min-width: 30px;
-}
-.pick-body { flex: 1; }
-.pick-title {
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 2px;
-}
-.pick-author {
-  font-size: .85rem;
-  color: var(--text2);
-  margin-bottom: 8px;
-}
-.pick-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
-.pick-tag {
-  padding: 2px 10px;
-  border-radius: 999px;
-  font-size: .72rem;
-  font-weight: 600;
-  color: #fff;
-  text-transform: uppercase;
-  letter-spacing: .03em;
-}
-.pages-tag {
-  background: transparent !important;
-  border: 1px solid var(--border);
-  color: var(--text2) !important;
-}
-.pick-reason {
-  font-size: .83rem;
-  color: var(--text2);
-  line-height: 1.6;
-  margin-bottom: 10px;
-}
-.pick-badge {
-  display: inline-block;
-  background: linear-gradient(135deg, #f5c542, #fb923c);
-  color: #1a1a24;
-  padding: 3px 12px;
-  border-radius: 999px;
-  font-size: .78rem;
-  font-weight: 700;
-  letter-spacing: .02em;
-}
-.picks-method {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 20px;
-}
-.picks-method h3 {
-  font-size: .9rem;
-  color: var(--text2);
-  margin-bottom: 10px;
-  text-transform: uppercase;
-  letter-spacing: .04em;
-}
-.picks-method p {
-  font-size: .85rem;
-  color: var(--text2);
-  line-height: 1.6;
-}
-.picks-method strong { color: var(--text); }
+.highlight-item:hover { border-color: var(--accent); }
+.highlight-k { color: var(--text2); font-size: .78rem; }
+.highlight-v { font-weight: 600; text-align: right; }
 
 /* ===== CATEGORY SECTIONS ===== */
 .category-section {
   max-width: 1400px;
   margin: 0 auto;
-  padding: 24px;
+  padding: 18px 24px 28px;
 }
-.section-title {
-  font-size: 1.3rem;
-  font-weight: 700;
-  margin-bottom: 4px;
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
 }
-.section-subtitle { color: var(--text2); font-size: .85rem; margin-bottom: 20px; }
+.section-title { font-size: 1.25rem; font-weight: 700; }
+.section-subtitle { color: var(--text2); font-size: .85rem; }
 .sub-filter-pills {
   display: flex; gap: 8px; flex-wrap: wrap;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 .sub-pill {
-  padding: 6px 16px;
+  padding: 6px 14px;
   border: 1px solid var(--border);
   background: transparent;
   color: var(--text2);
@@ -532,45 +339,108 @@ a:hover { text-decoration: underline; }
 /* ===== BOOK GRID ===== */
 .book-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 18px;
 }
 .book-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
-  transition: transform .2s, box-shadow .2s;
+  transition: transform .2s, box-shadow .2s, border-color .2s;
   cursor: pointer;
   position: relative;
+  display: flex;
+  flex-direction: column;
 }
 .book-card:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow);
+  border-color: rgba(124,109,240,.5);
+}
+.cover-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2/3;
+  background: var(--surface2);
+  overflow: hidden;
 }
 .book-cover {
   width: 100%;
-  aspect-ratio: 2/3;
+  height: 100%;
   object-fit: cover;
-  background: var(--surface2);
   display: block;
 }
 .book-placeholder {
   width: 100%;
-  aspect-ratio: 2/3;
-  background: linear-gradient(135deg, var(--surface2) 0%, var(--surface3) 100%);
+  height: 100%;
+  background: linear-gradient(155deg, #222238 0%, #171722 65%, #241e3b 100%);
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  text-align: center;
+  justify-content: space-between;
+  padding: 16px 14px;
+  border-left: 4px solid var(--accent);
 }
-.book-placeholder .icon { font-size: 2.5rem; margin-bottom: 8px; opacity: .4; }
-.book-placeholder .ph-title { font-size: .8rem; color: var(--text2); line-height: 1.3; }
-.book-info { padding: 12px; }
+.book-placeholder .ph-cat {
+  font-size: .65rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--accent2);
+  opacity: .85;
+}
+.book-placeholder .ph-title {
+  font-size: .92rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.book-placeholder .ph-author {
+  font-size: .74rem;
+  color: var(--text2);
+}
+
+.cover-pill {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  font-size: .66rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  backdrop-filter: blur(6px);
+}
+.pill-toread { background: rgba(251,146,60,.9); color: #1a1a24; }
+.pill-reading { background: rgba(74,222,128,.9); color: #0f172a; }
+.pill-dnf { background: rgba(251,113,133,.9); color: #1a1a24; }
+.pill-owned { background: rgba(96,165,250,.9); color: #0f172a; }
+
+.fav-pill {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(15,15,19,.82);
+  border: 1px solid rgba(245,197,66,.5);
+  color: var(--gold);
+  font-size: .68rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.book-info {
+  padding: 11px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
 .book-title {
-  font-size: .85rem;
+  font-size: .86rem;
   font-weight: 600;
   line-height: 1.3;
   display: -webkit-box;
@@ -580,41 +450,45 @@ a:hover { text-decoration: underline; }
 }
 .book-author {
   color: var(--text2);
-  font-size: .78rem;
-  margin-top: 4px;
-  cursor: pointer;
+  font-size: .77rem;
+  margin-top: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .book-author:hover { color: var(--accent2); }
 .book-meta {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 8px;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 8px;
 }
-.book-rating { color: var(--gold); font-size: .78rem; }
-.book-badges { display: flex; gap: 4px; }
+.book-rating { color: var(--gold); font-size: .78rem; white-space: nowrap; }
+.book-badges { display: flex; gap: 4px; align-items: center; }
 .badge {
-  font-size: .65rem;
-  padding: 2px 8px;
+  font-size: .64rem;
+  padding: 2px 7px;
   border-radius: 999px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: .03em;
 }
-.badge-in-collection { background: rgba(74,222,128,.12); color: var(--green); border: 1px solid rgba(74,222,128,.2); }
-.badge-lent { background: rgba(251,113,133,.12); color: var(--rose); border: 1px solid rgba(251,113,133,.2); }
-.badge-lost { background: rgba(229,51,51,.12); color: #ef4444; border: 1px solid rgba(229,51,51,.2); }
-.badge-review { background: rgba(124,109,240,.12); color: var(--accent2); border: 1px solid rgba(124,109,240,.2); }
-.badge-quotes { background: rgba(245,197,66,.12); color: var(--gold); border: 1px solid rgba(245,197,66,.25); cursor: pointer; transition: all .2s; }
-.badge-quotes:hover { background: rgba(245,197,66,.25); border-color: var(--gold); }
-.badge-reading { background: rgba(74,222,128,.2); color: var(--green); border: 1px solid rgba(74,222,128,.3); }
-.badge-toread { background: rgba(251,146,60,.12); color: var(--orange); border: 1px solid rgba(251,146,60,.2); }
+.badge-in-collection { background: rgba(74,222,128,.12); color: var(--green); border: 1px solid rgba(74,222,128,.25); }
+.badge-review { background: rgba(124,109,240,.14); color: var(--accent2); border: 1px solid rgba(124,109,240,.28); }
+.badge-review:hover { background: rgba(124,109,240,.28); }
+.book-date {
+  color: var(--text2);
+  font-size: .7rem;
+  margin-top: 4px;
+}
 
 /* ===== BOOK MODAL ===== */
 .modal-overlay {
   display: none;
   position: fixed; inset: 0;
-  background: rgba(0,0,0,.7);
+  background: rgba(0,0,0,.75);
   z-index: 1000;
   justify-content: center;
   align-items: flex-start;
@@ -628,10 +502,11 @@ a:hover { text-decoration: underline; }
   border-radius: 16px;
   max-width: 720px;
   width: 100%;
-  box-shadow: 0 16px 64px rgba(0,0,0,.5);
-  animation: slideUp .25s ease;
+  box-shadow: 0 16px 64px rgba(0,0,0,.55);
+  animation: slideUp .22s ease;
+  position: relative;
 }
-@keyframes slideUp { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: translateY(0); } }
+@keyframes slideUp { from { opacity:0; transform: translateY(18px); } to { opacity:1; transform: translateY(0); } }
 .modal-header {
   display: flex;
   gap: 20px;
@@ -643,21 +518,25 @@ a:hover { text-decoration: underline; }
   border-radius: 8px;
   object-fit: cover;
   flex-shrink: 0;
+  aspect-ratio: 2/3;
 }
 .modal-cover-placeholder {
   width: 120px;
   aspect-ratio: 2/3;
-  background: linear-gradient(135deg, var(--surface2), var(--surface3));
+  background: linear-gradient(155deg, var(--surface2), var(--surface3));
   border-radius: 8px;
+  border-left: 4px solid var(--accent);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 2rem;
-  opacity: .5;
+  padding: 10px;
+  text-align: center;
+  font-size: .8rem;
+  color: var(--text2);
   flex-shrink: 0;
 }
-.modal-title-area { flex: 1; }
-.modal-title { font-size: 1.4rem; font-weight: 700; }
+.modal-title-area { flex: 1; padding-right: 24px; }
+.modal-title { font-size: 1.35rem; font-weight: 700; line-height: 1.3; }
 .modal-author { color: var(--text2); margin-top: 4px; }
 .modal-author a { color: var(--accent2); }
 .modal-details { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
@@ -679,7 +558,7 @@ a:hover { text-decoration: underline; }
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   transition: all .2s;
 }
 .modal-close:hover { background: var(--surface3); color: var(--text); }
@@ -687,7 +566,7 @@ a:hover { text-decoration: underline; }
 .modal-section { margin-bottom: 20px; }
 .modal-section:last-child { margin-bottom: 0; }
 .modal-section h4 {
-  font-size: .8rem;
+  font-size: .78rem;
   text-transform: uppercase;
   letter-spacing: .05em;
   color: var(--text2);
@@ -701,18 +580,18 @@ a:hover { text-decoration: underline; }
   line-height: 1.7;
   font-size: .9rem;
   white-space: pre-wrap;
-  max-height: 400px;
+  max-height: 360px;
   overflow-y: auto;
 }
-.modal-links { display: flex; gap: 12px; flex-wrap: wrap; }
+.modal-links { display: flex; gap: 10px; flex-wrap: wrap; }
 .modal-link {
   display: inline-flex; align-items: center; gap: 6px;
-  padding: 8px 16px;
+  padding: 8px 14px;
   background: var(--surface2);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   color: var(--text);
-  font-size: .85rem;
+  font-size: .84rem;
   transition: all .2s;
 }
 .modal-link:hover { border-color: var(--accent); color: var(--accent2); text-decoration: none; }
@@ -721,32 +600,26 @@ a:hover { text-decoration: underline; }
   font-size: .78rem;
   padding: 4px 12px;
   border-radius: 999px;
-  cursor: pointer;
 }
 
 /* ===== REVIEWS TAB ===== */
 .reviews-stats {
   max-width: 1400px;
-  margin: 24px auto;
+  margin: 22px auto 12px;
   padding: 0 24px;
 }
 .review-filters {
   max-width: 1400px;
-  margin: 16px auto;
+  margin: 14px auto;
   padding: 0 24px;
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
   align-items: center;
 }
-.review-filter-label {
-  color: var(--text2);
-  font-size: .85rem;
-  font-weight: 600;
-  margin-right: 4px;
-}
+.review-filter-label { color: var(--text2); font-size: .85rem; font-weight: 600; margin-right: 4px; }
 .review-filter-btn {
-  padding: 6px 16px;
+  padding: 6px 14px;
   border: 1px solid var(--border);
   background: transparent;
   color: var(--text2);
@@ -771,97 +644,66 @@ a:hover { text-decoration: underline; }
 .review-list {
   max-width: 1400px;
   margin: 0 auto;
-  padding: 0 24px 24px;
+  padding: 0 24px 28px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 .review-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 20px;
+  padding: 18px 20px;
   cursor: pointer;
   transition: all .2s;
   scroll-margin-top: 80px;
 }
 .review-card:hover { border-color: var(--accent); }
-.review-card.highlighted { border-color: var(--accent); box-shadow: 0 0 20px rgba(124,109,240,.2); }
-.review-header { display: flex; gap: 16px; align-items: flex-start; }
-.review-cover {
-  width: 50px;
-  border-radius: 6px;
-  object-fit: cover;
-  flex-shrink: 0;
-}
+.review-card.highlighted { border-color: var(--accent); box-shadow: 0 0 20px rgba(124,109,240,.25); }
+.review-header { display: flex; gap: 14px; align-items: flex-start; }
+.review-cover { width: 52px; aspect-ratio: 2/3; border-radius: 6px; object-fit: cover; flex-shrink: 0; }
 .review-cover-ph {
-  width: 50px; height: 70px;
+  width: 52px; height: 76px;
   background: var(--surface2);
   border-radius: 6px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.2rem;
-  opacity: .4;
+  font-size: 1.1rem;
+  opacity: .5;
 }
 .review-info { flex: 1; }
-.review-book-title { font-weight: 600; font-size: .95rem; }
+.review-book-title { font-weight: 600; font-size: .96rem; }
 .review-book-author { color: var(--text2); font-size: .82rem; }
 .review-rating { color: var(--gold); font-size: .85rem; margin-top: 2px; }
 .review-date { color: var(--text2); font-size: .76rem; margin-top: 2px; }
 .review-text {
-  margin-top: 12px;
+  margin-top: 10px;
   color: var(--text2);
   font-size: .88rem;
-  line-height: 1.6;
+  line-height: 1.65;
   white-space: pre-wrap;
   display: -webkit-box;
   -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.review-card.expanded .review-text {
-  -webkit-line-clamp: unset;
-}
-.review-toggle {
-  color: var(--accent2);
-  font-size: .82rem;
-  margin-top: 8px;
-  cursor: pointer;
-}
-/* Book card date */
-.book-date {
-  color: var(--text2);
-  font-size: .7rem;
-  margin-top: 4px;
-}
+.review-card.expanded .review-text { -webkit-line-clamp: unset; }
+.review-toggle { color: var(--accent2); font-size: .8rem; margin-top: 8px; }
 
-/* ===== NO RESULTS ===== */
-.no-results {
-  text-align: center;
-  padding: 60px 24px;
-  color: var(--text2);
-}
-.no-results .big { font-size: 3rem; margin-bottom: 12px; }
-
-/* ===== FOOTER ===== */
+/* ===== NO RESULTS & FOOTER & LOADING ===== */
+.no-results { text-align: center; padding: 60px 24px; color: var(--text2); }
+.no-results .big { font-size: 2.8rem; margin-bottom: 10px; }
 .footer {
   text-align: center;
-  padding: 32px;
+  padding: 28px 24px;
   color: var(--text2);
   font-size: .8rem;
   border-top: 1px solid var(--border);
-  margin-top: 40px;
+  margin-top: 32px;
 }
-
-/* ===== LOADING ===== */
-.loading {
-  text-align: center;
-  padding: 80px 24px;
-  color: var(--text2);
-  font-size: 1rem;
-}
+.loading { text-align: center; padding: 80px 24px; color: var(--text2); }
 .loading .spinner {
   width: 40px; height: 40px;
   border: 3px solid var(--border);
@@ -873,14 +715,9 @@ a:hover { text-decoration: underline; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 /* ===== RESPONSIVE ===== */
-
-/* --- Tablet (≤ 768px) --- */
 @media (max-width: 768px) {
-  .header { padding: 32px 16px 24px; }
-  .header h1 { font-size: 1.8rem; }
-  .header-sub { font-size: .9rem; }
-
-  /* Horizontal scrollable nav */
+  .header { padding: 28px 16px 22px; }
+  .header h1 { font-size: 1.7rem; }
   .nav {
     justify-content: flex-start;
     gap: 6px;
@@ -891,177 +728,33 @@ a:hover { text-decoration: underline; }
     scrollbar-width: none;
   }
   .nav::-webkit-scrollbar { display: none; }
-  .nav-btn {
-    padding: 8px 18px;
-    font-size: .82rem;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-
-  /* Stack controls vertically */
-  .controls {
-    flex-direction: column;
-    padding: 16px 12px 0;
-    gap: 8px;
-  }
-  .search-wrapper { min-width: unset; width: 100%; }
-  .search-box { min-width: unset; width: 100%; }
-  .filter-select { width: 100%; }
-  .active-filters { padding: 8px 12px 0; }
-
-  /* Grid & cards */
-  .book-grid {
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: 12px;
-  }
-  .category-section { padding: 16px 12px; }
-  .section-title { font-size: 1.15rem; }
-
-  /* Stats & insights */
-  .overview-stats {
-    grid-template-columns: repeat(2, 1fr);
-    padding: 0 12px;
-    gap: 10px;
-  }
-  .stat-card { padding: 14px 10px; }
-  .stat-card .num { font-size: 1.6rem; }
-  .insights-panel.visible { padding: 0 12px; }
+  .nav-btn { padding: 8px 16px; font-size: .82rem; white-space: nowrap; flex-shrink: 0; }
+  .controls-wrap { padding: 14px 12px 0; }
+  .controls { gap: 8px; }
+  .search-wrapper { min-width: 100%; }
+  .filter-select { flex: 1; min-width: 120px; }
+  .chip-btn.surprise { margin-left: 0; }
+  .book-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .category-section { padding: 14px 12px 24px; }
+  .overview-stats { grid-template-columns: repeat(2, 1fr); padding: 0 12px; gap: 10px; }
+  .insights-panel { padding: 0 12px; }
   .insights-grid { grid-template-columns: 1fr; }
-  .bar-label { min-width: 90px; font-size: .8rem; }
-
-  /* Modal: nearly full-screen */
   .modal-overlay { padding: 16px 8px; }
-  .modal { border-radius: 12px; }
-  .modal-header {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    padding: 20px 16px;
-  }
-  .modal-cover { width: 100px; }
-  .modal-cover-placeholder { width: 100px; }
-  .modal-title { font-size: 1.2rem; }
+  .modal-header { flex-direction: column; align-items: center; text-align: center; padding: 20px 16px; }
+  .modal-title-area { padding-right: 0; }
   .modal-details { justify-content: center; }
-  .modal-body { padding: 16px; }
-  .modal-review { max-height: 300px; font-size: .85rem; }
   .modal-links { justify-content: center; }
-
-  /* Reviews */
-  .reviews-stats { padding: 0 12px; }
-  .review-filters { padding: 0 12px; }
-  .review-list { padding: 0 12px 24px; }
-  .review-card { padding: 16px; }
-  .review-filter-btn { padding: 6px 12px; font-size: .78rem; }
-  .review-sort-select { margin-left: 0; margin-top: 4px; width: 100%; }
-
-  /* Footer */
-  .footer { padding: 24px 12px; }
+  .reviews-stats, .review-filters, .review-list { padding-left: 12px; padding-right: 12px; }
+  .review-sort-select { margin-left: 0; width: 100%; }
 }
 
-/* --- Phone (≤ 480px) --- */
 @media (max-width: 480px) {
-  .header { padding: 24px 12px 20px; }
-  .header h1 { font-size: 1.5rem; }
-  .header-sub { font-size: .82rem; }
-  .currently-reading { padding: 6px 14px; font-size: .8rem; }
-
-  .nav-btn { padding: 7px 14px; font-size: .78rem; }
-
-  .controls { padding: 12px 8px 0; }
-  .active-filters { padding: 6px 8px 0; }
-  .filter-tag { font-size: .72rem; padding: 3px 10px; }
-
-  .book-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-  }
+  .header h1 { font-size: 1.45rem; }
+  .book-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
   .book-info { padding: 8px; }
   .book-title { font-size: .78rem; }
-  .book-author { font-size: .7rem; }
-  .book-meta { margin-top: 6px; }
-  .book-rating { font-size: .72rem; }
-  .badge { font-size: .58rem; padding: 2px 6px; }
-  .book-date { font-size: .64rem; }
-  .category-section { padding: 12px 8px; }
-
-  .overview-stats {
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    padding: 0 8px;
-  }
-  .stat-card { padding: 12px 8px; }
-  .stat-card .num { font-size: 1.3rem; }
-  .stat-card .label { font-size: .7rem; }
-  .insights-panel.visible { padding: 0 8px; }
-  .insight-card { padding: 14px; }
-  .insight-card h3 { font-size: .85rem; }
-  .bar-label { min-width: 70px; font-size: .75rem; }
-  .bar-count { font-size: .7rem; }
-
-  .sub-filter-pills { gap: 6px; }
-  .sub-pill { padding: 5px 12px; font-size: .75rem; }
-
-  /* Full screen modal on phone */
   .modal-overlay { padding: 0; align-items: stretch; }
-  .modal {
-    border-radius: 0;
-    min-height: 100vh;
-    max-width: 100%;
-  }
-  .modal-header { padding: 16px 12px; gap: 12px; }
-  .modal-cover { width: 80px; }
-  .modal-cover-placeholder { width: 80px; }
-  .modal-title { font-size: 1.1rem; }
-  .modal-author { font-size: .85rem; }
-  .modal-detail { font-size: .72rem; padding: 3px 10px; }
-  .modal-close { right: 10px; top: 10px; width: 28px; height: 28px; font-size: .95rem; }
-  .modal-body { padding: 12px; }
-  .modal-review { max-height: 250px; font-size: .82rem; padding: 12px; }
-  .modal-link { padding: 8px 12px; font-size: .8rem; }
-
-  /* Reviews */
-  .reviews-stats { padding: 0 8px; }
-  .review-filters {
-    padding: 0 8px;
-    gap: 6px;
-  }
-  .review-filter-label { font-size: .78rem; }
-  .review-filter-btn { padding: 5px 10px; font-size: .74rem; }
-  .review-list { padding: 0 8px 20px; gap: 10px; }
-  .review-card { padding: 12px; }
-  .review-cover { width: 40px; }
-  .review-cover-ph { width: 40px; height: 56px; }
-  .review-book-title { font-size: .88rem; }
-  .review-book-author { font-size: .76rem; }
-  .review-rating { font-size: .78rem; }
-  .review-date { font-size: .7rem; }
-  .review-text { font-size: .82rem; }
-
-  .footer { padding: 20px 8px; font-size: .72rem; }
-}
-
-/* --- Tiny screens (≤ 360px) --- */
-@media (max-width: 360px) {
-  .header h1 { font-size: 1.3rem; }
-  .book-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
-  .book-info { padding: 6px; }
-  .book-title { font-size: .72rem; -webkit-line-clamp: 1; }
-  .book-author { font-size: .66rem; }
-  .badge { font-size: .54rem; padding: 1px 5px; }
-  .nav-btn { padding: 6px 10px; font-size: .72rem; }
-  .overview-stats { gap: 6px; }
-  .stat-card .num { font-size: 1.1rem; }
-}
-
-/* --- Touch-friendly tap targets --- */
-@media (hover: none) and (pointer: coarse) {
-  .nav-btn { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
-  .sub-pill { min-height: 40px; display: inline-flex; align-items: center; }
-  .filter-select { min-height: 44px; }
-  .search-box { min-height: 44px; }
-  .review-filter-btn { min-height: 40px; }
-  .modal-close { width: 36px; height: 36px; }
-  .review-toggle { min-height: 40px; display: inline-flex; align-items: center; }
+  .modal { border-radius: 0; min-height: 100vh; max-width: 100%; }
 }
 </style>
 </head>
@@ -1076,137 +769,66 @@ a:hover { text-decoration: underline; }
 
 <!-- ===== NAVIGATION ===== -->
 <div class="nav" id="mainNav">
-  <button class="nav-btn active" data-tab="overview">Overview</button>
+  <button class="nav-btn active" data-tab="overview">All Books</button>
   <button class="nav-btn" data-tab="fiction">Fiction</button>
   <button class="nav-btn" data-tab="nonfiction">Non-Fiction</button>
   <button class="nav-btn" data-tab="spirituality">Spirituality &amp; Religion</button>
   <button class="nav-btn" data-tab="reviews">Reviews</button>
+  <button class="nav-btn" data-tab="insights">Insights</button>
 </div>
 
-<!-- ===== CONTROLS ===== -->
-<div class="controls">
-  <div class="search-wrapper">
-    <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-    <input type="text" class="search-box" id="searchBox" placeholder="Search books, authors, categories...">
+<!-- ===== CONTROLS (BOOK & REVIEW TABS) ===== -->
+<div class="controls-wrap" id="controlsWrap">
+  <div class="controls">
+    <div class="search-wrapper">
+      <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+      <input type="text" class="search-box" id="searchBox" placeholder="Search titles, authors, categories, reviews... (press /)">
+    </div>
+    <select class="filter-select" id="statusFilter">
+      <option value="">All Statuses</option>
+      <option value="read">Read</option>
+      <option value="currently-reading">Reading</option>
+      <option value="to-read">To Read</option>
+      <option value="did-not-finish">Did Not Finish</option>
+      <option value="owned">Owned Only</option>
+    </select>
+    <select class="filter-select" id="ratingFilter">
+      <option value="">All Ratings</option>
+      <option value="5">★★★★★ (5)</option>
+      <option value="4">★★★★ (4+)</option>
+      <option value="3">★★★ (3+)</option>
+      <option value="2">★★ (2–2.5)</option>
+      <option value="1">★ (1)</option>
+    </select>
+    <select class="filter-select" id="yearFilter">
+      <option value="">All Years</option>
+    </select>
+    <select class="filter-select" id="sortSelect">
+      <option value="date-desc">Sort: Recent</option>
+      <option value="rating-desc">Sort: Rating ↓</option>
+      <option value="rating-asc">Sort: Rating ↑</option>
+      <option value="title">Sort: Title A–Z</option>
+      <option value="author">Sort: Author A–Z</option>
+      <option value="pages-desc">Sort: Pages ↓</option>
+    </select>
   </div>
-  <select class="filter-select" id="statusFilter">
-    <option value="">All Statuses</option>
-    <option value="read">Read</option>
-    <option value="currently-reading">Reading</option>
-    <option value="to-read">To Read</option>
-  </select>
-  <select class="filter-select" id="ratingFilter">
-    <option value="">All Ratings</option>
-    <option value="5">★★★★★</option>
-    <option value="4">★★★★</option>
-    <option value="3">★★★</option>
-    <option value="2">★★</option>
-    <option value="1">★</option>
-  </select>
-  <select class="filter-select" id="sortSelect">
-    <option value="title">Sort: Title</option>
-    <option value="author">Sort: Author</option>
-    <option value="rating-desc">Sort: Rating ↓</option>
-    <option value="rating-asc">Sort: Rating ↑</option>
-    <option value="date-desc">Sort: Recent</option>
-    <option value="pages-desc">Sort: Pages ↓</option>
-  </select>
+  <div class="quick-bar" id="quickBar">
+    <button class="chip-btn" id="chipOwned" onclick="toggleQuick('owned')">📦 Owned</button>
+    <button class="chip-btn" id="chipReview" onclick="toggleQuick('review')">📝 Has Review</button>
+    <button class="chip-btn" id="chipFav" onclick="toggleQuick('fav')">⭐ Favorites</button>
+    <button class="chip-btn" id="chipToRead" onclick="toggleQuick('toread')">📋 To Read</button>
+    <button class="chip-btn surprise" onclick="pickRandomBook()">🎲 Surprise Me</button>
+  </div>
+  <div class="active-filters" id="activeFilters"></div>
 </div>
-<div class="active-filters" id="activeFilters"></div>
 
-<!-- ===== OVERVIEW TAB ===== -->
+<!-- ===== ALL BOOKS TAB ===== -->
 <div class="tab-content active" id="tab-overview">
-  <div class="overview-stats" id="overviewStats"></div>
-  <div style="max-width:1400px;margin:0 auto;padding:0 24px;">
-    <button class="insights-toggle-btn" id="insightsToggleBtn" onclick="toggleInsights()">
-      📊 Reading Insights — Top Authors, Categories & Rating Distribution
-      <span class="chevron">▼</span>
-    </button>
-  </div>
-  <div class="insights-panel" id="insightsPanel">
-    <div class="insights-grid" id="insightsGrid"></div>
-  </div>
-
-  <!-- Picks For You Section -->
-  <div style="max-width:1400px;margin:0 auto;padding:0 24px;">
-    <button class="picks-toggle-btn" id="picksToggleBtn" onclick="togglePicks()">
-      🌟 Picks For You — Personalized Recommendations
-      <span class="chevron">▼</span>
-    </button>
-  </div>
-  <div class="picks-panel" id="picksPanel">
-    <div class="picks-header">
-      <h2 class="picks-title">🌟 Picks For You</h2>
-      <p class="picks-subtitle">Based on your reading history, ratings, and favorite genres — books we think you'd absolutely love.</p>
-      <p class="picks-meta">Predicted rating: ★★★★★ — curated by analyzing your 5-star reads, top categories, and the authors you keep coming back to.</p>
-    </div>
-    <div class="picks-grid">
-
-      <div class="pick-card">
-        <div class="pick-number">1</div>
-        <div class="pick-body">
-          <div class="pick-title">Three Men in a Boat</div>
-          <div class="pick-author">by Jerome K. Jerome</div>
-          <div class="pick-tags"><span class="pick-tag" style="background:var(--fiction)">Fiction</span><span class="pick-tag" style="background:var(--orange)">Humor</span><span class="pick-tag pages-tag">~230 pg</span></div>
-          <p class="pick-reason">You gave P.G. Wodehouse 15 high ratings and love Douglas Adams' wit. Jerome K. Jerome is the godfather of British comic writing — absurd narration, bumbling characters, and laugh-out-loud moments on a boat trip down the Thames. If Wodehouse is your favorite author, this book might as well have been written for you.</p>
-          <div class="pick-badge">⭐ Predicted 5★ — by GitHub Copilot</div>
-        </div>
-      </div>
-
-      <div class="pick-card">
-        <div class="pick-number">2</div>
-        <div class="pick-body">
-          <div class="pick-title">A Confederacy of Dunces</div>
-          <div class="pick-author">by John Kennedy Toole</div>
-          <div class="pick-tags"><span class="pick-tag" style="background:var(--fiction)">Fiction</span><span class="pick-tag" style="background:var(--rose)">Satire</span><span class="pick-tag" style="background:var(--orange)">Humor</span><span class="pick-tag pages-tag">~394 pg</span></div>
-          <p class="pick-reason">You rated Catch-22, Animal Farm, and The Great Indian Novel all 5 stars — you clearly love sharp satire with unforgettable characters. Ignatius J. Reilly is one of the most gloriously absurd protagonists in literature. Pulitzer Prize-winning, laugh-till-you-cry funny, and deeply clever.</p>
-          <div class="pick-badge">⭐ Predicted 5★ — by GitHub Copilot</div>
-        </div>
-      </div>
-
-      <div class="pick-card">
-        <div class="pick-number">3</div>
-        <div class="pick-body">
-          <div class="pick-title">Small Gods</div>
-          <div class="pick-author">by Terry Pratchett</div>
-          <div class="pick-tags"><span class="pick-tag" style="background:var(--fiction)">Fiction</span><span class="pick-tag" style="background:var(--blue)">Fantasy</span><span class="pick-tag" style="background:var(--rose)">Satire</span><span class="pick-tag pages-tag">~389 pg</span></div>
-          <p class="pick-reason">You rated Good Omens (Pratchett + Gaiman) 4 stars and adore Hitchhiker's Guide. Small Gods is Pratchett at his philosophical best — a standalone Discworld novel about religion, belief, and a god turned into a tortoise. If you loved Douglas Adams, Pratchett is the natural next obsession.</p>
-          <div class="pick-badge">⭐ Predicted 5★ — by GitHub Copilot</div>
-        </div>
-      </div>
-
-      <div class="pick-card">
-        <div class="pick-number">4</div>
-        <div class="pick-body">
-          <div class="pick-title">The Pillars of the Earth</div>
-          <div class="pick-author">by Ken Follett</div>
-          <div class="pick-tags"><span class="pick-tag" style="background:var(--fiction)">Fiction</span><span class="pick-tag" style="background:var(--green)">Historical</span><span class="pick-tag pages-tag">~973 pg</span></div>
-          <p class="pick-reason">You gave A Column of Fire (Kingsbridge #3) 4 stars — but you read book 3 without starting the series! The Pillars of the Earth is where it all begins, widely considered Follett's masterpiece. This epic about building a cathedral in 12th-century England is right in your wheelhouse.</p>
-          <div class="pick-badge">⭐ Predicted 5★ — by GitHub Copilot</div>
-        </div>
-      </div>
-
-      <div class="pick-card">
-        <div class="pick-number">5</div>
-        <div class="pick-body">
-          <div class="pick-title">Project Hail Mary</div>
-          <div class="pick-author">by Andy Weir</div>
-          <div class="pick-tags"><span class="pick-tag" style="background:var(--fiction)">Fiction</span><span class="pick-tag" style="background:var(--blue)">Sci-Fi</span><span class="pick-tag pages-tag">~476 pg</span></div>
-          <p class="pick-reason">You rated Hitchhiker's Guide 5 stars, love Asimov's sci-fi, gave Dune 4 stars, and enjoy popular science (Hawking, Feynman). Project Hail Mary blends hard science with warm humor and a genuinely touching friendship. Your science + humor sweet spot, perfectly.</p>
-          <div class="pick-badge">⭐ Predicted 5★ — by GitHub Copilot</div>
-        </div>
-      </div>
-
-    </div>
-    <div class="picks-method">
-      <h3>🧠 How these were picked</h3>
-      <p>These recommendations were generated by analyzing your <strong>273 books</strong>, specifically your <strong>15 five-star</strong> and <strong>76 four-star</strong> ratings. Your strongest patterns: British humor (Wodehouse, Adams), sharp satire (Orwell, Heller, Tharoor), Indian history (Sanyal), science writing (Hawking), and literary historical fiction (Rushdie, Ishiguro). Each pick targets the overlap of multiple categories you love rather than just one.</p>
-    </div>
-  </div>
-
   <div class="category-section">
-    <h2 class="section-title">All Books</h2>
-    <div class="section-subtitle" id="allBooksCount"></div>
+    <div class="section-header">
+      <h2 class="section-title">All Books</h2>
+      <div class="section-subtitle" id="allBooksCount"></div>
+    </div>
     <div class="book-grid" id="allBooksGrid"></div>
   </div>
 </div>
@@ -1214,8 +836,10 @@ a:hover { text-decoration: underline; }
 <!-- ===== FICTION TAB ===== -->
 <div class="tab-content" id="tab-fiction">
   <div class="category-section">
-    <h2 class="section-title" style="color:var(--fiction)">Fiction</h2>
-    <div class="section-subtitle" id="fictionCount"></div>
+    <div class="section-header">
+      <h2 class="section-title" style="color:var(--fiction)">Fiction</h2>
+      <div class="section-subtitle" id="fictionCount"></div>
+    </div>
     <div class="sub-filter-pills" id="fictionPills"></div>
     <div class="book-grid" id="fictionGrid"></div>
   </div>
@@ -1224,8 +848,10 @@ a:hover { text-decoration: underline; }
 <!-- ===== NON-FICTION TAB ===== -->
 <div class="tab-content" id="tab-nonfiction">
   <div class="category-section">
-    <h2 class="section-title" style="color:var(--nonfiction)">Non-Fiction</h2>
-    <div class="section-subtitle" id="nonfictionCount"></div>
+    <div class="section-header">
+      <h2 class="section-title" style="color:var(--nonfiction)">Non-Fiction</h2>
+      <div class="section-subtitle" id="nonfictionCount"></div>
+    </div>
     <div class="sub-filter-pills" id="nonfictionPills"></div>
     <div class="book-grid" id="nonfictionGrid"></div>
   </div>
@@ -1234,8 +860,10 @@ a:hover { text-decoration: underline; }
 <!-- ===== SPIRITUALITY TAB ===== -->
 <div class="tab-content" id="tab-spirituality">
   <div class="category-section">
-    <h2 class="section-title" style="color:var(--spirituality)">Spirituality &amp; Religion</h2>
-    <div class="section-subtitle" id="spiritualityCount"></div>
+    <div class="section-header">
+      <h2 class="section-title" style="color:var(--spirituality)">Spirituality &amp; Religion</h2>
+      <div class="section-subtitle" id="spiritualityCount"></div>
+    </div>
     <div class="sub-filter-pills" id="spiritualityPills"></div>
     <div class="book-grid" id="spiritualityGrid"></div>
   </div>
@@ -1245,22 +873,22 @@ a:hover { text-decoration: underline; }
 <div class="tab-content" id="tab-reviews">
   <div class="reviews-stats">
     <div class="overview-stats" id="reviewStats" style="margin:0;padding:0"></div>
-    <div class="insights-panel" style="margin-top:16px;padding:0">
-      <div class="insights-grid" id="reviewInsights"></div>
-    </div>
   </div>
   <div class="review-filters" id="reviewFilters"></div>
   <div class="review-list" id="reviewList"></div>
 </div>
 
-<!-- ===== MODAL ===== -->
-<div class="modal-overlay" id="modalOverlay">
-  <div class="modal" style="position:relative" id="modalContent"></div>
+<!-- ===== INSIGHTS TAB ===== -->
+<div class="tab-content" id="tab-insights">
+  <div class="overview-stats" id="overviewStats"></div>
+  <div class="insights-panel">
+    <div class="insights-grid" id="insightsGrid"></div>
+  </div>
 </div>
 
-<!-- ===== QUOTES MODAL ===== -->
-<div class="modal-overlay" id="quotesOverlay">
-  <div class="modal" style="position:relative" id="quotesModalContent"></div>
+<!-- ===== MODAL ===== -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modalContent"></div>
 </div>
 
 <!-- ===== FOOTER ===== -->
@@ -1276,739 +904,32 @@ a:hover { text-decoration: underline; }
 /* ===== GLOBALS ===== */
 let BOOKS = [];
 let IMAGE_MAP = {};
+let IMAGE_MAP_NORM = {};
 let ACTIVE_TAB = 'overview';
-let ACTIVE_SUB = {};  // per-tab active subcategory filter
+let ACTIVE_SUB = {};
 let SEARCH = '';
 let STATUS_FILTER = '';
 let RATING_FILTER = '';
-let SORT = 'title';
-let REVIEW_RATING_FILTER = '';  // rating filter specific to reviews tab
-let REVIEW_SORT = 'date-desc';  // sort for reviews tab
+let YEAR_FILTER = '';
+let SORT = 'date-desc';
+let QUICK = { owned: false, review: false, fav: false };
+let REVIEW_RATING_FILTER = '';
+let REVIEW_SORT = 'date-desc';
 
-/* ===== BOOK QUOTES DATA ===== */
-const BOOK_QUOTES = {
-  // ===== 5-STAR BOOKS =====
-  "The Hitchhiker's Guide to the Galaxy": [
-    "The Answer to the Great Question... Of Life, the Universe and Everything... Is... Forty-two.",
-    "Don't Panic.",
-    "Time is an illusion. Lunchtime doubly so.",
-    "I'd far rather be happy than right any day.",
-    "For a moment, nothing happened. Then, after a second or so, nothing continued to happen.",
-    "A common mistake that people make when trying to design something completely foolproof is to underestimate the ingenuity of complete fools."
-  ],
-  "Land of the Seven Rivers": [
-    "India's geography has been as much a shaper of its history as its people.",
-    "The Indian Ocean was essentially an Indian lake for most of recorded history.",
-    "The rivers of India are not just waterways, they are the veins of a civilization.",
-    "Geography does not merely provide the stage; it writes the script.",
-    "India's coastline has been as important to its history as its great river systems."
-  ],
-  "Man's Search for Meaning": [
-    "Those who have a 'why' to live, can bear with almost any 'how'.",
-    "Everything can be taken from a man but one thing: the last of the human freedoms\u2014to choose one's attitude in any given set of circumstances.",
-    "When we are no longer able to change a situation, we are challenged to change ourselves.",
-    "Between stimulus and response there is a space. In that space is our freedom and power to choose our response.",
-    "An abnormal reaction to an abnormal situation is normal behavior."
-  ],
-  "Summer Lightning": [
-    "He was given to understand that there was insanity in the family, but that he should look into it.",
-    "It was one of those situations where you feel that no matter what you do, you are bound to be in the wrong.",
-    "The Efficient Baxter lost his grip on the universe.",
-    "Beach the butler sailed majestically through the proceedings like a galleon in full sail.",
-    "Love makes the world go round? Not at all. Whiskey makes it go round twice as fast."
-  ],
-  "In the Shadow of the Banyan": [
-    "In the shadow of the banyan, we learned what it meant to survive.",
-    "Stories are our way of holding on to what we've lost.",
-    "Even the strongest trees can be uprooted, but their seeds scatter and take hold elsewhere.",
-    "In the language of grief, there are no words, only silence.",
-    "Revolution devours its own children."
-  ],
-  "Animal Farm": [
-    "All animals are equal, but some animals are more equal than others.",
-    "The creatures outside looked from pig to man, and from man to pig, and from pig to man again; but already it was impossible to say which was which.",
-    "Four legs good, two legs bad.",
-    "Man is the only creature that consumes without producing.",
-    "Several of them would have protested if they could have found the right arguments."
-  ],
-  "The Enchantress of Florence": [
-    "A beautiful woman with a bad temper was the most dangerous creature on earth.",
-    "In the great palace of stories, every room leads to another.",
-    "The enchantress exists in the space between history and dream.",
-    "We are the stories we tell ourselves.",
-    "Power and beauty are the twin rulers of the world."
-  ],
-  "The Great Indian Novel": [
-    "Every Indian is a walking epic.",
-    "History has its own cunning.",
-    "Democracy in India is like the great banyan tree; it shelters many and strangles a few.",
-    "The tragedy of India is that it has always been easier to destroy than to build.",
-    "In India, you don't cast your vote, you vote your caste."
-  ],
-  "A Brief History of Time": [
-    "Even if there is only one possible unified theory, it is just a set of rules and equations. What is it that breathes fire into the equations and makes a universe for them to describe?",
-    "We are just an advanced breed of monkeys on a minor planet of a very average star. But we can understand the Universe. That makes us something very special.",
-    "The whole history of science has been the gradual realization that events do not happen in an arbitrary manner.",
-    "The universe doesn't allow perfection.",
-    "Intelligence is the ability to adapt to change."
-  ],
-  "To Kill a Mockingbird": [
-    "You never really understand a person until you consider things from his point of view... Until you climb inside of his skin and walk around in it.",
-    "Shoot all the bluejays you want, if you can hit 'em, but remember it's a sin to kill a mockingbird.",
-    "People generally see what they look for, and hear what they listen for.",
-    "The one thing that doesn't abide by majority rule is a person's conscience.",
-    "Until I feared I would lose it, I never loved to read. One does not love breathing."
-  ],
-  "The Universe in a Nutshell": [
-    "The past, like the future, is indefinite and exists only as a spectrum of possibilities.",
-    "We are all now connected by the Internet, like neurons in a giant brain.",
-    "Quiet people have the loudest minds.",
-    "Not only does God play dice, but He sometimes throws them where they cannot be seen.",
-    "The universe is not indifferent to our existence\u2014it depends on it."
-  ],
-  "Catch-22": [
-    "He was going to live forever, or die in the attempt.",
-    "Just because you're paranoid doesn't mean they aren't after you.",
-    "Some men are born mediocre, some men achieve mediocrity, and some men have mediocrity thrust upon them.",
-    "The enemy is anybody who's going to get you killed, no matter which side he is on.",
-    "Insanity is contagious."
-  ],
-  "The Restaurant at the End of the Universe": [
-    "The story so far: In the beginning the Universe was created. This has made a lot of people very angry and been widely regarded as a bad move.",
-    "There is a theory which states that if ever anyone discovers exactly what the Universe is for and why it is here, it will instantly disappear and be replaced by something even more bizarre and inexplicable.",
-    "The major problem\u2014one of the many major problems\u2014with governing people is that of whom you get to do it.",
-    "It is known that there are an infinite number of worlds, simply because there is an infinite amount of space for them to be in.",
-    "The best way to get a drink out of a Vogon is to stick your finger down his throat."
-  ],
-  "The Ultimate Hitchhiker's Guide to the Galaxy": [
-    "Space is big. You just won't believe how vastly, hugely, mind-bogglingly big it is.",
-    "Would it save you a lot of time if I just gave up and went mad now?",
-    "Anyone who is capable of getting themselves made President should on no account be allowed to do the job.",
-    "He felt that his whole life was some kind of dream and he sometimes wondered whose it was and whether they were enjoying it.",
-    "Human beings, who are almost unique in having the ability to learn from the experience of others, are also remarkable for their apparent disinclination to do so."
-  ],
-  "Into the Silent Land": [
-    "We are all just a bundle of neurons spinning tales of selfhood.",
-    "The brain is wider than the sky.",
-    "Consciousness is the one thing that cannot be an illusion.",
-    "Who we are is a story told by our brains.",
-    "The self is a beautiful fiction."
-  ],
-  // ===== 4-STAR BOOKS =====
-  "Uncle Fred in the Springtime": [
-    "He could not have been more surprised if he had found an alligator in his bath.",
-    "Uncle Fred always operated on the principle that everything would come out all right in the end.",
-    "The English country house is a breeding ground for eccentrics.",
-    "There is something about the atmosphere of Blandings Castle that breeds optimism.",
-    "Spring, it seemed, had come to Dovetail Hammer with its usual lack of reserve."
-  ],
-  "The Remains of the Day": [
-    "Indeed \u2014 why should I not admit it? \u2014 at that moment, my heart was breaking.",
-    "What is the point of worrying oneself too much about what one could or could not have done to control the course one's life took?",
-    "Perhaps it is indeed time I began to look at this whole matter of bantering more enthusiastically.",
-    "The evening's the best part of the day. You've done your day's work. Now you can lie back and enjoy it.",
-    "A butler of any quality must be seen to inhabit his role, utterly and fully."
-  ],
-  "A Damsel in Distress": [
-    "It is never difficult to distinguish between a Scotsman with a grievance and a ray of sunshine.",
-    "Love comes to all of us at unexpected moments and in unexpected ways.",
-    "English aristocracy was something like old wine\u2014the older it got, the more peculiar it became.",
-    "There is something about a pretty girl that short-circuits the brain of any man.",
-    "Nothing concentrates the mind like the discovery that one's castle is under siege."
-  ],
-  "Full Moon": [
-    "There is only one cure for grey hair. It was invented by a Frenchman. It is called the guillotine.",
-    "A man who has been shot by Cupid's arrow does not brood silently in a corner.",
-    "Blandings Castle slumbered in the afternoon sun like some old dowager who has had a good lunch.",
-    "The man with a problem is the man who is alive.",
-    "Love and the desire to do something spectacular go hand in hand."
-  ],
-  "The Almanack of Naval Ravikant": [
-    "Seek wealth, not money or status. Wealth is having assets that earn while you sleep.",
-    "Learn to sell. Learn to build. If you can do both, you will be unstoppable.",
-    "A calm mind, a fit body, and a house full of love. These things cannot be bought. They must be earned.",
-    "The secret to happiness is just low expectations.",
-    "Play long-term games with long-term people."
-  ],
-  "Galahad at Blandings": [
-    "It is never easy to be calm when one's pig is at stake.",
-    "Galahad had the kind of past that made strong men shudder.",
-    "The family, as usual, was driving everybody to drink.",
-    "When Fate hurls the brickbat, it seldom misses.",
-    "No butler worth his salt would allow his composure to be shaken by anything short of an earthquake."
-  ],
-  "Tell-Tale Brain": [
-    "Your own body is a phantom, one that your brain has temporarily constructed purely for convenience.",
-    "We are not angels, we are merely sophisticated apes. Yet we feel like angels trapped inside the bodies of beasts.",
-    "A few cubic inches of the human brain harbor more connections than there are stars in the Milky Way.",
-    "The boundary between neurology and psychiatry is becoming increasingly blurred.",
-    "The neurons in your brain are wired in a way that mirrors the world around you."
-  ],
-  "A Pelican at Blandings": [
-    "The best way to deal with aunts is to ignore them on principle.",
-    "Love, like water, finds its own level, and frequently the wrong one.",
-    "A Pelican is not the sort of bird you expect to find at a place like Blandings.",
-    "One cannot go through life without encountering the occasional catastrophe.",
-    "It was the kind of morning that makes you want to throw open the window and shout 'Hallo, world!'"
-  ],
-  "The Case of the Howling Dog": [
-    "A lawyer's job is to find the truth the facts are trying to hide.",
-    "The law is not a game of technicalities\u2014it's a search for truth.",
-    "When a dog howls at night, someone is about to die. Or so they say.",
-    "The more impossible a case looks, the more interesting it becomes.",
-    "Evidence doesn't lie, but it doesn't always tell the whole truth either."
-  ],
-  "Revolutionaries": [
-    "The history of India's freedom struggle is far more complex than a single narrative can capture.",
-    "The revolutionaries chose the bullet when others chose the ballot.",
-    "Courage is not the absence of fear, but the triumph over it\u2014this the revolutionaries knew well.",
-    "History is written by the victors, but the stories of the forgotten must also be told.",
-    "The cost of freedom was paid not just in prisons but on gallows."
-  ],
-  "Child 44": [
-    "There is no murder in paradise.",
-    "In a State that proclaimed itself perfect, the very existence of crime was an embarrassment.",
-    "Trust no one. Suspect everyone.",
-    "The truth was the most dangerous thing in the Soviet Union.",
-    "Love in a totalitarian state is the ultimate act of rebellion."
-  ],
-  "The Bhagavad Gita": [
-    "You have the right to work, but never to the fruit of the work.",
-    "Change is the law of the universe. You can be a millionaire or a pauper in an instant.",
-    "The soul is neither born, and nor does it die.",
-    "When meditation is mastered, the mind is unwavering like the flame of a lamp in a windless place.",
-    "Set thy heart upon thy work but never on its reward."
-  ],
-  "Very Good, Jeeves!": [
-    "There are moments, Jeeves, when one asks oneself, 'Do trousers matter?'",
-    "It is no use telling me that there are bad aunts and good aunts. At the core, they are all alike.",
-    "Jeeves coughed one of his soft, low, gentle coughs like a sheep with a blade of grass stuck in its throat.",
-    "What ho! What ho! What ho!",
-    "The right tie can make or break a man, especially in the eyes of Jeeves."
-  ],
-  "Hot Water": [
-    "Love is not a brisk walk across a level plain; it is more like a climb up a Swiss Alp.",
-    "A good heart is worth all the heads in the world.",
-    "In this world, it is not the clever or the strong who survive, but those who know when to run.",
-    "Money may not buy happiness, but it certainly helps you look for it in more interesting places.",
-    "The trouble with the French Riviera is that there's too much sun and too many women."
-  ],
-  "Siddhartha": [
-    "Wisdom cannot be imparted. Wisdom that a wise man attempts to impart always sounds like foolishness.",
-    "The river is everywhere.",
-    "Words do not express thoughts very well. They always become a little different immediately after they are expressed.",
-    "I can think. I can wait. I can fast.",
-    "Knowledge can be communicated, but not wisdom."
-  ],
-  "India in the Age of Ideas": [
-    "India is not merely a geographical expression but an idea that has persisted through millennia.",
-    "The story of Indian civilization is one of continuous adaptation and reinvention.",
-    "In the marketplace of ideas, India has always been both buyer and seller.",
-    "Economic reform is not a destination but a journey that must constantly evolve.",
-    "The subcontinent's greatest export has always been ideas."
-  ],
-  "The Secret Garden": [
-    "If you look the right way, you can see that the whole world is a garden.",
-    "Where you tend a rose, my lad, a thistle cannot grow.",
-    "Two worst things as can happen to a child is never to have his own way\u2014or always to have it.",
-    "Is the spring coming? What is it like?",
-    "She made herself stronger by fighting with the wind."
-  ],
-  "The Last Lecture": [
-    "The brick walls are there for a reason. They're not there to keep us out. The brick walls are there to give us a chance to show how badly we want something.",
-    "Experience is what you get when you didn't get what you wanted.",
-    "We cannot change the cards we are dealt, just how we play the hand.",
-    "It's not about how to achieve your dreams, it's about how to lead your life.",
-    "When you're screwing up and nobody says anything to you anymore, that means they've given up on you."
-  ],
-  "Sapiens": [
-    "You could never convince a monkey to give you a banana by promising him limitless bananas after death in monkey heaven.",
-    "Culture tends to argue that it forbids only that which is unnatural. But from a biological perspective, nothing is unnatural.",
-    "History is something that very few people have been doing while everyone else was ploughing fields and carrying water buckets.",
-    "Money is the most universal and most efficient system of mutual trust ever devised.",
-    "We did not domesticate wheat. It domesticated us."
-  ],
-  "Dracula": [
-    "Listen to them, the children of the night. What music they make!",
-    "We learn from failure, not from success!",
-    "There are darknesses in life and there are lights, and you are one of the lights, the light of all lights.",
-    "I am longing to be with you, and by the sea, where we can talk together freely and build our castles in the air.",
-    "No man knows till he has suffered from the night how sweet and dear to his heart and eye the morning can be."
-  ],
-  "Why We Sleep": [
-    "The shorter your sleep, the shorter your life.",
-    "The best bridge between despair and hope is a good night's sleep.",
-    "Humans are the only species that deliberately deprive themselves of sleep for no apparent reason.",
-    "Sleep is the single most effective thing we can do to reset our brain and body health each day.",
-    "Routinely sleeping less than six or seven hours a night demolishes your immune system."
-  ],
-  "The Mahabharata": [
-    "What is here is found elsewhere. What is not here is nowhere.",
-    "Truth alone triumphs, not falsehood.",
-    "Time is the root of all things; time makes and unmakes all.",
-    "If the string of a bow is stretched too far, it will snap; and if it is not stretched enough, it will not work.",
-    "Dharma exists for the welfare of all beings."
-  ],
-  "21 Lessons for the 21st Century": [
-    "In a world deluged by irrelevant information, clarity is power.",
-    "Humans think in stories rather than in facts, numbers, or equations, and the simpler the story, the better.",
-    "Questions you cannot answer are usually far better for you than answers you cannot question.",
-    "If you want reliable information, pay good money for it.",
-    "The most important thing to know is what you don't know."
-  ],
-  "A Gentleman in Moscow": [
-    "If a man does not master his circumstances then he is bound to be mastered by them.",
-    "A gentleman should certainly be able to make an elegant exit.",
-    "For what matters in life is not whether we receive a round of applause; what matters is whether we have the courage to venture forth.",
-    "I'll tell you what is convenient: to sleep until noon and have someone bring you your breakfast on a tray.",
-    "By their very nature, human beings are so capricious, so complex, so delightfully contradictory."
-  ],
-  "Uncle Dynamite": [
-    "There is nothing like a good old-fashioned cup of tea for steadying the nerves.",
-    "Uncle Fred, who already had a rich criminal record, was just getting warmed up.",
-    "The English aristocracy is the finest body of men in the world, and also the most eccentric.",
-    "When trouble comes calling, one's first instinct is to flee\u2014one's second is to hide.",
-    "He was one of those people who, once they start telling a story, go on and on and on."
-  ],
-  "1984": [
-    "Big Brother is watching you.",
-    "War is peace. Freedom is slavery. Ignorance is strength.",
-    "Who controls the past controls the future. Who controls the present controls the past.",
-    "If you want a picture of the future, imagine a boot stamping on a human face\u2014forever.",
-    "Power is not a means; it is an end."
-  ],
-  "Homo Deus": [
-    "The most common reaction of the human mind to achievement is not satisfaction, but craving for more.",
-    "History began when humans invented gods, and will end when humans become gods.",
-    "In the twenty-first century, those who ride the train of progress will acquire divine abilities of creation and destruction.",
-    "The real question is not whether machines will think, but whether humans will.",
-    "Happiness does not really depend on objective conditions of either wealth, health or even community."
-  ],
-  "Angels & Demons": [
-    "Science and religion are not at odds. Science is simply too young to understand.",
-    "Faith is universal. Our specific methods for understanding it are arbitrary.",
-    "God answers all prayers, but sometimes his answer is 'no'.",
-    "The most dangerous enemy is that which no one fears.",
-    "Terrorism is not an expression of rage. Terrorism is a political weapon."
-  ],
-  "Deception Point": [
-    "Sometimes the greatest truths are hidden in the most unlikely places.",
-    "In politics, the perceived truth is more valuable than the actual truth.",
-    "The more sophisticated the technology, the easier it is to manipulate.",
-    "When the stakes are high enough, everyone is capable of deception.",
-    "Knowledge is a tool, and like all tools, its impact is in the hands of the user."
-  ],
-  "The Stranger": [
-    "I opened myself to the gentle indifference of the world.",
-    "Maman died today. Or yesterday maybe, I don't know.",
-    "Since we're all going to die, it's obvious that when and how don't matter.",
-    "I may not have been sure about what really did interest me, but I was absolutely sure about what didn't.",
-    "I looked up at the mass of signs and stars in the night sky and laid myself open for the first time to the benign indifference of the world."
-  ],
-  "Robots and Empire": [
-    "The advance of civilization is nothing but an exercise in the limiting of privacy.",
-    "A robot may not injure a human being or, through inaction, allow a human being to come to harm.",
-    "Humanity must spread to the stars, or die confined to a single world.",
-    "The important thing is to keep thinking and keep trying.",
-    "The Earth will not remain humanity's only home forever."
-  ],
-  "A Column of Fire": [
-    "In an era of religious hatred, love is the most dangerous heresy.",
-    "The truth is like a lion; you don't have to defend it. Let it loose; it will defend itself.",
-    "People will forgive you for being wrong, but they will never forgive you for being right.",
-    "In politics, the goal is not to be right but to prevail.",
-    "The world is changed not by the mighty but by the persistent."
-  ],
-  "The Metamorphosis": [
-    "One morning, when Gregor Samsa woke from troubled dreams, he found himself transformed in his bed into a horrible vermin.",
-    "I cannot make you understand. I cannot make anyone understand what is happening inside me.",
-    "He was a tool of the boss, without brains or backbone.",
-    "The door could not be heard to slam; they had probably left it open, as is the custom in homes where a great misfortune has occurred.",
-    "Was he an animal, that music could move him so?"
-  ],
-  "Big Money": [
-    "Love conquers all, but it helps if you have a bit of money on the side.",
-    "There is nothing like a million pounds to make a man feel that the world is a beautiful place.",
-    "Wealth doesn't change people; it merely amplifies what they already are.",
-    "In matters of finance, as in love, hope springs eternal.",
-    "The only thing that can be said for money is that it works."
-  ],
-  "Dune": [
-    "I must not fear. Fear is the mind-killer. Fear is the little-death that brings total obliteration.",
-    "The mystery of life isn't a problem to solve, but a reality to experience.",
-    "A process cannot be understood by stopping it. Understanding must move with the flow of the process.",
-    "He who controls the spice controls the universe.",
-    "Deep in the human unconscious is a pervasive need for a logical universe that makes sense. But the real universe is always one step beyond logic."
-  ],
-  "Of Counsel": [
-    "Economic policy is not an exact science\u2014it is an art practiced under uncertainty.",
-    "India's economic journey has been one of missed opportunities and remarkable resilience.",
-    "Good counsel requires not just expertise but the courage to speak truth to power.",
-    "Development is not a destination but an evolving process.",
-    "The challenge for India is not growth itself, but making growth inclusive."
-  ],
-  "The Girl in Blue": [
-    "Love struck him like a well-aimed brick.",
-    "There is something about a girl in blue that does things to the male heart.",
-    "The English countryside has a way of making even the most troubled soul feel things might turn out all right.",
-    "Some men are born to trouble as the sparks fly upward.",
-    "When in doubt, consult a solicitor. When really in doubt, run."
-  ],
-  "Good Omens": [
-    "It may help to understand human affairs to be clear that most of the great triumphs and tragedies of history are caused, not by people being fundamentally good or fundamentally bad, but by people being fundamentally people.",
-    "God does not play dice with the universe; He plays an ineffable game of His own devising.",
-    "It wasn't a dark and stormy night. It should have been, but that's the weather for you.",
-    "An angel who did not so much Fall as Saunter Vaguely Downwards.",
-    "Most of the members of the convent were old-fashioned Satanists, like their parents and grandparents before them."
-  ],
-  "The Palace of Illusions": [
-    "We think we understand the ones we love. That is an illusion.",
-    "A woman's life is always a sacrifice\u2014her own or someone else's.",
-    "History is not always kind to those who lived it.",
-    "The palace of illusions was not made of marble and gold, but of hopes and dreams.",
-    "In every great story, there is a woman whose tale has gone untold."
-  ],
-  "Midnight's Children": [
-    "To understand just one life, you have to swallow the world.",
-    "Who what am I? My answer: I am the sum total of everything that went before me.",
-    "Reality is a question of perspective; the further you get from the past, the more concrete and plausible it seems.",
-    "Children are the vessels into which adults pour their poison.",
-    "Memory's truth, because memory has its own special kind."
-  ],
-  "Life over Two Beers": [
-    "The best stories are told over a drink, where truth and imagination blend freely.",
-    "India's middle class is the country's great engine of change.",
-    "Every city has its own rhythm, and to know it, you must walk its streets at odd hours.",
-    "Life rarely fits neatly into the categories we create for it.",
-    "In the end, we are all just stories\u2014make yours a good one."
-  ],
-  "Leave It to Psmith": [
-    "Blandings Castle brings out the worst in everybody.",
-    "Psmith was one of those individuals who, having once taken up a thing, show the tenacity of bulldogs.",
-    "The world may be divided into those who read poetry and those who do not.",
-    "There are moments in life when the most reassuring thing a man can do is take his umbrella and leave.",
-    "I am Psmith, with a silent P, as in phthisis, psychic, and ptarmigan."
-  ],
-  "Crime and Punishment": [
-    "Pain and suffering are always inevitable for a large intelligence and a deep heart.",
-    "The soul is healed by being with children.",
-    "To go wrong in one's own way is better than to go right in someone else's.",
-    "Man grows used to everything, the scoundrel!",
-    "The darker the night, the brighter the stars. The deeper the grief, the closer is God!"
-  ],
-  "The Marble Collector": [
-    "We are all collectors in our own way\u2014some collect objects, others collect moments.",
-    "The things we lose have a way of finding their way back to us, if not always in the form we expect.",
-    "Memory is a marble in the palm of your hand. Hold it too tightly and it might crack.",
-    "Everyone has a secret collection\u2014of regrets, of joys, of things they never said.",
-    "Sometimes the smallest things take up the most room in your heart."
-  ],
-  "Shalimar the Clown": [
-    "Everywhere was now a part of everywhere else.",
-    "Names are rich with memories and meanings.",
-    "When a culture dies, it dies in the hearts of its last believers.",
-    "Love is a trap. When it appears, it seems only light; but its weight can crush you.",
-    "Paradise is defined by what it has lost."
-  ],
-  "Harry Potter and the Half-Blood Prince": [
-    "It is the unknown we fear when we look upon death and darkness, nothing more.",
-    "Let us step into the night and pursue that flighty temptress, adventure.",
-    "It is impossible to manufacture or imitate love.",
-    "Do not pity the dead, Harry. Pity the living, and, above all those who live without love.",
-    "Dumbledore says people find it far easier to forgive others for being wrong than being right."
-  ],
-  "This Book Does Not Exist": [
-    "The universe is nothing more than a collection of stories that refuse to be told in order.",
-    "What if the world you know was written by someone who doesn't exist?",
-    "Reality is a first draft that nobody bothered to revise.",
-    "Every book is a door, and some doors open onto worlds that shouldn't exist.",
-    "Truth and fiction are merely two sides of the same impossible coin."
-  ],
-  "The Oath of the Vayuputras": [
-    "Evil is not the opposite of good; it is the imbalance in good.",
-    "What is the meaning of life? It is to give life a meaning.",
-    "The purpose of society is not to ensure that good always triumphs, but to ensure that evil is always challenged.",
-    "Any institution that is not challenged eventually becomes evil.",
-    "A man becomes God when his vision extends beyond himself."
-  ],
-  "The Lowland": [
-    "Without warning, the landscape could shift, and the world one had known could be irretrievable.",
-    "The past is not simply the past. It is the place from which we speak.",
-    "Some bonds are forged not by choice but by circumstance.",
-    "He understood that the loss of a sibling defined a person as much as the presence of one.",
-    "We all live in the shadow of something\u2014a memory, a place, a person we've lost."
-  ],
-  "Right Ho, Jeeves": [
-    "There are moments, Jeeves, when one asks oneself, 'Do trousers matter?'",
-    "Jeeves shimmered in and I arrested him with a raised hand.",
-    "Some minds are like soup in a poor restaurant\u2014better not stirred.",
-    "Love is not an exact science. It is not even an inexact science.",
-    "The voice of love seemed to call to me, but it was a wrong number."
-  ],
-  "The Da Vinci Code": [
-    "Everyone loves a conspiracy.",
-    "History is always written by the winners.",
-    "Men go to far greater lengths to avoid what they fear than to obtain what they desire.",
-    "The human mind has a primitive ego defense mechanism that negates all realities that produce too much stress for the brain to handle.",
-    "Faith\u2014acceptance of which we imagine to be true, that which we cannot prove."
-  ],
-  "The Book Thief": [
-    "I have hated words and I have loved them, and I hope I have made them right.",
-    "I am haunted by humans.",
-    "The only thing worse than a boy who hates you: a boy that loves you.",
-    "Like most misery, it started with apparent happiness.",
-    "Sometimes people are beautiful. Not in looks. Not in what they say. Just in what they are."
-  ],
-  "Inferno": [
-    "The darkest places in hell are reserved for those who maintain their neutrality in times of moral crisis.",
-    "Nothing is more creative\u2026 nor destructive\u2026 than a brilliant mind with a purpose.",
-    "Knowledge grows exponentially. The more we know, the greater our ability to learn.",
-    "Dante's Inferno teaches us that the path to paradise begins in hell.",
-    "Remember tonight\u2026 for it is the beginning of always."
-  ],
-  "The Catcher in the Rye": [
-    "Don't ever tell anybody anything. If you do, you start missing everybody.",
-    "I'm quite illiterate, but I read a lot.",
-    "People always clap for the wrong things.",
-    "Among other things, you'll find that you're not the first person who was ever confused and frightened and even sickened by human behavior.",
-    "The mark of the immature man is that he wants to die nobly for a cause, while the mark of the mature man is that he wants to live humbly for one."
-  ],
-  "So Long, and Thanks for All the Fish": [
-    "He felt that his whole life was some kind of dream and he sometimes wondered whose it was and whether they were enjoying it.",
-    "It was a nice day. All the days had been nice. There had been rather more than the average number of nice days.",
-    "He hoped and prayed that there wasn't an afterlife. Then he realized there was a contradiction involved here and merely hoped that there wasn't an afterlife.",
-    "The impossible often has a kind of integrity to it which the merely improbable lacks.",
-    "So long, and thanks for all the fish."
-  ],
-  "Harry Potter and the Chamber of Secrets": [
-    "It is our choices, Harry, that show what we truly are, far more than our abilities.",
-    "Fear of a name increases fear of the thing itself.",
-    "When in doubt, go to the library.",
-    "Hearing voices no one else can hear isn't a good sign, even in the wizarding world.",
-    "Fame is a fickle friend, Harry."
-  ],
-  "Fooled by Randomness": [
-    "Mild success can be explainable by skills and labor. Wild success is attributable to variance.",
-    "Heroes are heroes because they are heroic in behavior, not because they won or lost.",
-    "Probability is not a mere computation of odds on the dice or more complicated variants; it is the acceptance of the lack of certainty in our knowledge.",
-    "The person who did not find something is not the same as the person who did not look.",
-    "Luck is far more egalitarian than even intelligence."
-  ],
-  "Maximum City": [
-    "Bombay is not a city for the faint-hearted; it is a city for the hungry.",
-    "In Bombay, everyone is from somewhere else. Everyone is running from something or toward something.",
-    "The city promises you everything and delivers something entirely different.",
-    "Mumbai is a fast-forward version of the urban future.",
-    "There exists here a democracy of suffering, a fraternity of the desperate."
-  ],
-  "The Godfather": [
-    "I'm going to make him an offer he can't refuse.",
-    "Revenge is a dish that tastes best when served cold.",
-    "A man who doesn't spend time with his family can never be a real man.",
-    "Behind every great fortune there is a crime.",
-    "Friendship is everything. Friendship is more than talent. It is more than the government. It is almost the equal of family."
-  ],
-  "Joy": [
-    "If you love a flower, don't pick it up. Because if you pick it up, it dies.",
-    "Be realistic: Plan for a miracle.",
-    "Creativity is the greatest rebellion in existence.",
-    "Experience life in all possible ways\u2014good, bad, bitter, sweet, dark, light, summer, winter.",
-    "Life begins where fear ends."
-  ],
-  "Harry Potter and the Deathly Hallows": [
-    "Of course it is happening inside your head, Harry, but why on earth should that mean that it is not real?",
-    "Words are, in my not-so-humble opinion, our most inexhaustible source of magic.",
-    "The last enemy that shall be destroyed is death.",
-    "After all this time? Always.",
-    "Do not pity the dead, Harry. Pity the living, and, above all, those who live without love."
-  ],
-  "The Namesake": [
-    "We all came out of Gogol's overcoat.",
-    "That's the thing about books. They let you travel without moving your feet.",
-    "Pet names are a reminder that life is not always so serious, so formal, so complicated.",
-    "In so many ways, his family's story is like so many other stories: two continents, two cultures.",
-    "He is afraid of his own life. He is afraid of living."
-  ],
-  "Life, the Universe and Everything": [
-    "The key to flying is to throw yourself at the ground and miss.",
-    "In an infinite Universe anything can happen.",
-    "Isn't it enough to see that a garden is beautiful without having to believe that there are fairies at the bottom of it too?",
-    "He attacked everything in life with a mix of extraordinary genius and naive incompetence.",
-    "The ships hung in the sky in much the same way that bricks don't."
-  ],
-  "The Kite Runner": [
-    "For you, a thousand times over.",
-    "It may be unfair, but what happens in a few days, sometimes even a single day, can change the course of a whole lifetime.",
-    "There is a way to be good again.",
-    "A man who has no conscience, no goodness, does not suffer.",
-    "Children aren't coloring books. You don't get to fill them with your favorite colors."
-  ],
-  "Harry Potter and the Sorcerer's Stone": [
-    "It does not do to dwell on dreams and forget to live.",
-    "It takes a great deal of bravery to stand up to our enemies, but just as much to stand up to our friends.",
-    "There is no good and evil, there is only power and those too weak to seek it.",
-    "To the well-organized mind, death is but the next great adventure.",
-    "The truth. It is a beautiful and terrible thing, and should therefore be treated with caution."
-  ],
-  "I, Robot": [
-    "A robot may not injure a human being or, through inaction, allow a human being to come to harm.",
-    "You just can't differentiate between a robot and the very best of humans.",
-    "It is the obvious which is so difficult to see most of the time.",
-    "The saddest aspect of life right now is that science gathers knowledge faster than society gathers wisdom.",
-    "There is nothing so eternally adhesive as the memory of power."
-  ],
-  "The Count of Monte Cristo": [
-    "All human wisdom is contained in these two words\u2014Wait and Hope.",
-    "Life is a storm, my young friend. You will bask in the sunlight one moment, be shattered on the rocks the next.",
-    "There is neither happiness nor misery in the world; there is only the comparison of one state with another.",
-    "I am not proud, but I am happy; and happiness blinds, I think, more than pride.",
-    "On what slender threads do life and fortune hang."
-  ],
-  "The Search": [
-    "Search is the ultimate expression of the power of the individual.",
-    "The database of intentions is the aggregate results of every search ever entered.",
-    "Search reflects the real-time desires and wants of humanity.",
-    "The Web without search would be like a library without a card catalog.",
-    "Google's mission is to organize the world's information and make it universally accessible."
-  ],
-  "A Briefer History of Time": [
-    "Science is not only a discipline of reason but, also, one of romance and passion.",
-    "If time travel is possible, where are the tourists from the future?",
-    "The whole history of science has been the gradual realization that events do not happen in an arbitrary manner.",
-    "We are just an advanced breed of monkeys on a minor planet of a very average star. But we can understand the Universe.",
-    "Intelligence is the ability to adapt to change."
-  ],
-  "The First P. G. Wodehouse Omnibus": [
-    "It is never difficult to distinguish between a Scotsman with a grievance and a ray of sunshine.",
-    "She had a penetrating sort of laugh. Rather on the lines of a machine-gun.",
-    "The fascination of shooting as a sport depends almost wholly on whether you are at the right or wrong end of the gun.",
-    "There is only one way to achieve happiness on this terrestrial ball, and that is to have a clear conscience.",
-    "Some minds are like soup in a poor restaurant\u2014better not stirred."
-  ],
-  "The Silence of the Lambs": [
-    "A census taker once tried to test me. I ate his liver with some fava beans and a nice Chianti.",
-    "Believe me, you don't want Hannibal Lecter inside your head.",
-    "We begin by coveting what we see every day.",
-    "First principles, Clarice. Simplicity. Read Marcus Aurelius.",
-    "People don't always tell you what they think. They just see to it that you don't advance in life."
-  ],
-  "The Secret of the Nagas": [
-    "The opposite of love is not hate\u2014it is indifference.",
-    "A person's ethics and character are not tested in good times. It is only in bad times that a person shows how steadfast they are.",
-    "What appears as Evil to one may appear as Good to another.",
-    "True wisdom lies in understanding the duality of good and evil.",
-    "The universe has a way of balancing itself\u2014what we call karma."
-  ],
-  "Surely You're Joking, Mr. Feynman!": [
-    "The first principle is that you must not fool yourself\u2014and you are the easiest person to fool.",
-    "I was born not knowing and have had only a little time to change that here and there.",
-    "Study hard what interests you the most in the most undisciplined, irreverent and original manner possible.",
-    "Fall in love with some activity, and do it! Nobody ever figures out what life is all about.",
-    "What I cannot create, I do not understand."
-  ],
-  "Harry Potter and the Order of the Phoenix": [
-    "We've all got both light and dark inside us. What matters is the part we choose to act on.",
-    "Youth cannot know how age thinks and feels. But old men are guilty if they forget what it was to be young.",
-    "Things we lose have a way of coming back to us in the end, if not always in the way we expect.",
-    "Indifference and neglect often do much more damage than outright dislike.",
-    "Working hard is important. But there is something that matters even more: believing in yourself."
-  ],
-  "Operation Karakoram": [
-    "In the shadow of the Karakoram, secrets are written in ice and blood.",
-    "There are no rules in war, only survivors.",
-    "The mountains don't care about your mission; they will kill you all the same.",
-    "Trust is a luxury soldiers cannot afford.",
-    "At twenty thousand feet, the only enemy greater than the foe is the cold."
-  ]
-};
-
-/* ===== QUOTES LOOKUP ===== */
-function getBookQuotes(book) {
-  if (!book || !book.rating || book.rating < 4) return null;
-  const title = book.title;
-  // Try exact match
-  if (BOOK_QUOTES[title]) return BOOK_QUOTES[title];
-  // Try without parenthetical series info
-  const cleanTitle = title.replace(/\s*\([^)]*\)\s*$/, '').replace(/\s*;.*$/, '').trim();
-  if (BOOK_QUOTES[cleanTitle]) return BOOK_QUOTES[cleanTitle];
-  // Try without subtitle after colon
-  const shortTitle = cleanTitle.split(':')[0].trim();
-  if (BOOK_QUOTES[shortTitle]) return BOOK_QUOTES[shortTitle];
-  // Fuzzy: check if any key is contained in or contains the title
-  for (const key of Object.keys(BOOK_QUOTES)) {
-    if (cleanTitle.toLowerCase().includes(key.toLowerCase()) || key.toLowerCase().includes(cleanTitle.toLowerCase())) {
-      return BOOK_QUOTES[key];
-    }
-  }
-  return null;
+/* ===== NORMALIZATION ===== */
+function normText(s) {
+  return (s || '')
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u201C\u201D]/g, '"')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
 }
-
-/* ===== SHOW QUOTES ===== */
-function showQuotes(title, author) {
-  const book = BOOKS.find(b => b.title === title && b.author === author);
-  if (!book) return;
-  const quotes = getBookQuotes(book);
-  if (!quotes || quotes.length === 0) return;
-
-  const cleanTitle = book.title.replace(/\s*\([^)]*\)\s*$/, '').replace(/\s*;.*$/, '').trim();
-
-  const modal = document.getElementById('quotesModalContent');
-  modal.innerHTML = `
-    <button class="modal-close" onclick="closeQuotes()">✕</button>
-    <div class="quotes-modal-header">
-      <div class="quotes-modal-icon">📜</div>
-      <div>
-        <div class="quotes-modal-title">${escHtml(cleanTitle)}</div>
-        <div class="quotes-modal-author">by ${escHtml(book.author)}</div>
-      </div>
-    </div>
-    <div class="quotes-modal-body">
-      <div class="quotes-list">
-        ${quotes.map(q => `
-          <div class="quote-item">
-            <div class="quote-item-text">${escHtml(q)}</div>
-          </div>
-        `).join('')}
-      </div>
-    </div>
-  `;
-
-  document.getElementById('quotesOverlay').classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeQuotes() {
-  document.getElementById('quotesOverlay').classList.remove('open');
-  // Only restore scroll if main modal is also closed
-  if (!document.getElementById('modalOverlay').classList.contains('open')) {
-    document.body.style.overflow = '';
-  }
-}
-
-// Close quotes modal on overlay click
-document.addEventListener('DOMContentLoaded', function() {
-  const qOverlay = document.getElementById('quotesOverlay');
-  if (qOverlay) {
-    qOverlay.addEventListener('click', function(e) {
-      if (e.target === qOverlay) closeQuotes();
-    });
-  }
-});
-
-/* ===== INSIGHTS TOGGLE ===== */
-function toggleInsights() {
-  const panel = document.getElementById('insightsPanel');
-  const btn = document.getElementById('insightsToggleBtn');
-  panel.classList.toggle('visible');
-  btn.classList.toggle('open');
-}
-
-/* ===== PICKS TOGGLE ===== */
-function togglePicks() {
-  const panel = document.getElementById('picksPanel');
-  const btn = document.getElementById('picksToggleBtn');
-  panel.classList.toggle('visible');
-  btn.classList.toggle('open');
+function stripSeries(t) {
+  return (t || '')
+    .replace(/\s*\([^)]*#\d+[^)]*\)\s*$/g, '')
+    .replace(/\s*\([^)]*Level \d+[^)]*\)\s*$/gi, '')
+    .trim();
 }
 
 /* ===== DATA LOADING ===== */
@@ -2020,124 +941,118 @@ async function loadData() {
     ]);
     const libData = await libRes.json();
     IMAGE_MAP = await imgRes.json();
-    BOOKS = libData.books;
-    init(libData);
+    buildImageIndex();
+    BOOKS = libData.books || [];
+    init();
   } catch (err) {
     console.error('Failed to load data:', err);
     document.getElementById('loadingScreen').innerHTML =
-      '<div class="big">⚠️</div><p>Failed to load library data. Make sure to serve via HTTP server.</p>';
+      '<div class="big">⚠️</div><p>Failed to load library data. Serve via an HTTP server.</p>';
   }
 }
 
-/* ===== IMAGE LOOKUP ===== */
+function buildImageIndex() {
+  IMAGE_MAP_NORM = {};
+  for (const [k, v] of Object.entries(IMAGE_MAP)) {
+    if (!v || !k.includes('|')) continue;
+    const idx = k.lastIndexOf('|');
+    const t = normText(k.slice(0, idx));
+    const a = normText(k.slice(idx + 1));
+    IMAGE_MAP_NORM[`${t}|${a}`] = v;
+    const tStrip = normText(stripSeries(k.slice(0, idx)));
+    if (!IMAGE_MAP_NORM[`${tStrip}|${a}`]) IMAGE_MAP_NORM[`${tStrip}|${a}`] = v;
+    const tBase = tStrip.split(':')[0].trim();
+    if (!IMAGE_MAP_NORM[`${tBase}|${a}`]) IMAGE_MAP_NORM[`${tBase}|${a}`] = v;
+  }
+}
+
 function getImageSrc(book) {
-  // Try exact match first
-  const key1 = book.title + '|' + book.author;
-  if (IMAGE_MAP[key1]) return 'images/' + IMAGE_MAP[key1];
-  
-  // Try normalized (strip series info)
-  const cleanTitle = book.title.replace(/\s*\([^)]*\)\s*$/, '').trim();
-  const key2 = cleanTitle + '|' + book.author;
-  if (IMAGE_MAP[key2]) return 'images/' + IMAGE_MAP[key2];
-  
-  // Try case-insensitive
-  const titleLower = book.title.toLowerCase();
-  const authorLower = book.author.toLowerCase();
-  for (const [k, v] of Object.entries(IMAGE_MAP)) {
-    const [t, a] = k.split('|');
-    if (t && a && t.toLowerCase() === titleLower && a.toLowerCase() === authorLower) {
-      return 'images/' + v;
-    }
-  }
-  
-  // Try clean title case-insensitive
-  const cleanLower = cleanTitle.toLowerCase();
-  for (const [k, v] of Object.entries(IMAGE_MAP)) {
-    const [t, a] = k.split('|');
-    if (t && a && t.toLowerCase() === cleanLower && a.toLowerCase() === authorLower) {
-      return 'images/' + v;
-    }
-  }
-  
-  return null;
+  const exact = IMAGE_MAP[`${book.title}|${book.author}`];
+  if (exact) return 'images/' + exact;
+  const a = normText(book.author);
+  const t = normText(book.title);
+  const tStrip = normText(stripSeries(book.title));
+  const tBase = tStrip.split(':')[0].trim();
+  const hit = IMAGE_MAP_NORM[`${t}|${a}`] ||
+              IMAGE_MAP_NORM[`${tStrip}|${a}`] ||
+              IMAGE_MAP_NORM[`${tBase}|${a}`];
+  return hit ? 'images/' + hit : null;
 }
 
 /* ===== STARS ===== */
 function stars(rating) {
   if (!rating) return '';
-  return '★'.repeat(rating) + '☆'.repeat(5 - rating);
+  const full = Math.floor(rating);
+  const hasHalf = rating - full >= 0.5;
+  const empty = 5 - full - (hasHalf ? 1 : 0);
+  return '★'.repeat(full) + (hasHalf ? '½' : '') + '☆'.repeat(empty);
 }
 
 /* ===== INIT ===== */
-function init(libData) {
+function init() {
   document.getElementById('loadingScreen').style.display = 'none';
-  
-  // Header
+
   const total = BOOKS.length;
   const read = BOOKS.filter(b => b.status === 'read').length;
+  const toRead = BOOKS.filter(b => b.status === 'to-read').length;
   const inCollection = BOOKS.filter(b => b.in_collection).length;
+  const reviews = BOOKS.filter(b => b.review).length;
   document.getElementById('headerSub').textContent =
-    `${total} books · ${read} read · ${inCollection} in collection`;
-  
-  // Currently reading
+    `${total} books · ${read} read · ${toRead} to read · ${inCollection} owned · ${reviews} reviews`;
+
   const reading = BOOKS.filter(b => b.status === 'currently-reading');
   if (reading.length > 0) {
     const cr = document.getElementById('currentlyReading');
     cr.style.display = 'inline-flex';
-    cr.innerHTML = `<div class="pulse"></div> Currently reading: <strong>${reading[0].title}</strong> by ${reading[0].author}`;
+    cr.innerHTML = `<div class="pulse"></div> Currently reading: <strong>${escHtml(reading[0].title)}</strong> by ${escHtml(reading[0].author)}`;
+    cr.onclick = () => openModal(reading[0].title, reading[0].author);
   }
-  
-  // Build overview stats
-  buildOverviewStats();
+
+  // Populate Year Filter
+  const years = [...new Set(BOOKS.map(b => (b.date_read || '').split('/')[0]).filter(Boolean))].sort((a,b) => b.localeCompare(a));
+  const yearSel = document.getElementById('yearFilter');
+  yearSel.innerHTML = '<option value="">All Years</option>' +
+    years.map(y => `<option value="${y}">${y}</option>`).join('');
+
   buildInsights();
-  
-  // Bind events
   bindEvents();
-  
-  // Initial render
   renderAll();
 }
 
-/* ===== OVERVIEW STATS ===== */
-function buildOverviewStats() {
+/* ===== INSIGHTS TAB ===== */
+function buildInsights() {
   const total = BOOKS.length;
-  const read = BOOKS.filter(b => b.status === 'read').length;
+  const readBooks = BOOKS.filter(b => b.status === 'read');
+  const ratedBooks = BOOKS.filter(b => b.rating > 0);
+  const avgMyRating = ratedBooks.length
+    ? (ratedBooks.reduce((s, b) => s + b.rating, 0) / ratedBooks.length).toFixed(2)
+    : '—';
+  const pagesRead = readBooks.reduce((s, b) => s + (parseInt(b.pages) || 0), 0);
   const reviews = BOOKS.filter(b => b.review).length;
   const inCollection = BOOKS.filter(b => b.in_collection).length;
-  const lent = BOOKS.filter(b => b.tracking_status && b.tracking_status.startsWith('Lent')).length;
-  const fiveStars = BOOKS.filter(b => b.rating === 5).length;
-  const pages = BOOKS.reduce((s, b) => s + (parseInt(b.pages) || 0), 0);
-  const authors = new Set(BOOKS.map(b => b.author)).size;
-  
+
   const statCards = [
     { num: total, label: 'Total Books', color: 'var(--accent2)' },
-    { num: read, label: 'Books Read', color: 'var(--green)' },
-    { num: reviews, label: 'Reviews', color: 'var(--blue)' },
+    { num: readBooks.length, label: 'Books Read', color: 'var(--green)' },
+    { num: pagesRead.toLocaleString(), label: 'Pages Read', color: 'var(--rose)' },
+    { num: avgMyRating, label: 'Avg My Rating', color: 'var(--gold)' },
     { num: inCollection, label: 'In Collection', color: 'var(--orange)' },
-    { num: fiveStars, label: '5-Star Reads', color: 'var(--gold)' },
-    { num: pages.toLocaleString(), label: 'Total Pages', color: 'var(--rose)' },
-    { num: authors, label: 'Authors', color: 'var(--accent2)' },
+    { num: reviews, label: 'Written Reviews', color: 'var(--blue)' },
   ];
-  
   document.getElementById('overviewStats').innerHTML = statCards.map(s =>
     `<div class="stat-card">
       <div class="num" style="color:${s.color}">${s.num}</div>
       <div class="label">${s.label}</div>
     </div>`
   ).join('');
-}
 
-/* ===== INSIGHTS ===== */
-function buildInsights() {
-  const grid = document.getElementById('insightsGrid');
-  
   // Top Authors
   const authorCounts = {};
   BOOKS.forEach(b => { authorCounts[b.author] = (authorCounts[b.author] || 0) + 1; });
   const topAuthors = Object.entries(authorCounts).sort((a,b) => b[1]-a[1]).slice(0, 8);
   const maxAuthor = topAuthors[0]?.[1] || 1;
-  
-  // Category breakdown
+
+  // Top Subcategories
   const catCounts = {};
   BOOKS.forEach(b => {
     (b.classifications || []).forEach(cl => {
@@ -2146,124 +1061,190 @@ function buildInsights() {
       });
     });
   });
-  const topCats = Object.entries(catCounts).sort((a,b) => b[1]-a[1]).slice(0, 10);
+  const topCats = Object.entries(catCounts).sort((a,b) => b[1]-a[1]).slice(0, 8);
   const maxCat = topCats[0]?.[1] || 1;
-  
-  // Rating distribution
-  const ratingDist = [5,4,3,2,1].map(r => ({
+
+  // Rating distribution (buckets 5, 4, 3, 2, 1)
+  const ratingDist = [5, 4, 3, 2, 1].map(r => ({
     rating: r,
-    count: BOOKS.filter(b => b.rating === r).length
+    count: BOOKS.filter(b => b.rating >= r && b.rating < r + 1).length
   }));
   const maxRating = Math.max(...ratingDist.map(r => r.count), 1);
-  
+
   // Reading by year
   const yearCounts = {};
   BOOKS.forEach(b => {
-    if (b.date_read) {
-      const y = b.date_read.split('/')[0];
-      if (y && y !== '') yearCounts[y] = (yearCounts[y] || 0) + 1;
-    }
+    const y = (b.date_read || '').split('/')[0];
+    if (y) yearCounts[y] = (yearCounts[y] || 0) + 1;
   });
-  const years = Object.entries(yearCounts).sort((a,b) => b[0]-a[0]).slice(0, 6);
+  const years = Object.entries(yearCounts).sort((a,b) => b[0].localeCompare(a[0])).slice(0, 8);
   const maxYear = Math.max(...years.map(y => y[1]), 1);
-  
-  grid.innerHTML = `
+
+  // Reading highlights
+  const withPages = readBooks.filter(b => parseInt(b.pages) > 0);
+  const longest = [...withPages].sort((a,b) => parseInt(b.pages) - parseInt(a.pages))[0];
+  const avgPages = withPages.length ? Math.round(withPages.reduce((s,b) => s + parseInt(b.pages), 0) / withPages.length) : 0;
+  const recent2026 = readBooks.filter(b => (b.date_read || '').startsWith('2026')).sort((a,b) => b.rating - a.rating);
+  const top2026 = recent2026[0];
+
+  document.getElementById('insightsGrid').innerHTML = `
     <div class="insight-card">
-      <h3>📚 Top Authors</h3>
-      ${topAuthors.map(([author, count]) => `
-        <div class="bar-row" style="cursor:pointer" onclick="filterByAuthor('${author.replace(/'/g, "\\'")}')">
-          <span class="bar-label">${author}</span>
-          <div class="bar-track"><div class="bar-fill" style="width:${count/maxAuthor*100}%;background:var(--accent)"></div></div>
-          <span class="bar-count">${count}</span>
-        </div>
-      `).join('')}
-    </div>
-    <div class="insight-card">
-      <h3>🏷️ Top Categories</h3>
-      ${topCats.map(([cat, count]) => `
-        <div class="bar-row" style="cursor:pointer" onclick="filterBySub('${cat.replace(/'/g, "\\'")}')">
-          <span class="bar-label">${cat}</span>
-          <div class="bar-track"><div class="bar-fill" style="width:${count/maxCat*100}%;background:var(--blue)"></div></div>
-          <span class="bar-count">${count}</span>
-        </div>
-      `).join('')}
-    </div>
-    <div class="insight-card">
-      <h3>⭐ Rating Distribution</h3>
-      ${ratingDist.map(r => `
-        <div class="bar-row" style="cursor:pointer" onclick="document.getElementById('ratingFilter').value='${r.rating}';RATING_FILTER='${r.rating}';renderAll();updateFilters()">
-          <span class="bar-label">${stars(r.rating)}</span>
-          <div class="bar-track"><div class="bar-fill" style="width:${r.count/maxRating*100}%;background:var(--gold)"></div></div>
-          <span class="bar-count">${r.count}</span>
-        </div>
-      `).join('')}
-    </div>
-    <div class="insight-card">
-      <h3>📅 Books Read by Year</h3>
+      <h3>📅 Books Read by Year <span style="font-weight:400;font-size:.72rem">(click to filter)</span></h3>
       ${years.map(([year, count]) => `
-        <div class="bar-row">
+        <div class="bar-row clickable" onclick="filterByYear('${year}')">
           <span class="bar-label">${year}</span>
           <div class="bar-track"><div class="bar-fill" style="width:${count/maxYear*100}%;background:var(--green)"></div></div>
           <span class="bar-count">${count}</span>
         </div>
       `).join('')}
     </div>
+    <div class="insight-card">
+      <h3>📚 Top Authors <span style="font-weight:400;font-size:.72rem">(click to filter)</span></h3>
+      ${topAuthors.map(([author, count]) => `
+        <div class="bar-row clickable" onclick="filterByAuthor('${escAttr(author)}')">
+          <span class="bar-label">${escHtml(author)}</span>
+          <div class="bar-track"><div class="bar-fill" style="width:${count/maxAuthor*100}%;background:var(--accent)"></div></div>
+          <span class="bar-count">${count}</span>
+        </div>
+      `).join('')}
+    </div>
+    <div class="insight-card">
+      <h3>🏷️ Top Genres <span style="font-weight:400;font-size:.72rem">(click to filter)</span></h3>
+      ${topCats.map(([cat, count]) => `
+        <div class="bar-row clickable" onclick="filterBySub('${escAttr(cat)}')">
+          <span class="bar-label">${escHtml(cat)}</span>
+          <div class="bar-track"><div class="bar-fill" style="width:${count/maxCat*100}%;background:var(--blue)"></div></div>
+          <span class="bar-count">${count}</span>
+        </div>
+      `).join('')}
+    </div>
+    <div class="insight-card">
+      <h3>⭐ Rating Distribution <span style="font-weight:400;font-size:.72rem">(click to filter)</span></h3>
+      ${ratingDist.map(r => `
+        <div class="bar-row clickable" onclick="filterByRating('${r.rating}')">
+          <span class="bar-label">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span>
+          <div class="bar-track"><div class="bar-fill" style="width:${r.count/maxRating*100}%;background:var(--gold)"></div></div>
+          <span class="bar-count">${r.count}</span>
+        </div>
+      `).join('')}
+    </div>
+    <div class="insight-card">
+      <h3>✨ Reading Highlights</h3>
+      <div class="highlight-list">
+        <div class="highlight-item" onclick="filterByYear('2026')">
+          <span class="highlight-k">Books read in 2026</span>
+          <span class="highlight-v" style="color:var(--green)">${recent2026.length} books</span>
+        </div>
+        ${top2026 ? `
+        <div class="highlight-item" onclick="openModal('${escAttr(top2026.title)}','${escAttr(top2026.author)}')">
+          <span class="highlight-k">Top 2026 read</span>
+          <span class="highlight-v">${escHtml(top2026.title)} (${top2026.rating}★)</span>
+        </div>` : ''}
+        ${longest ? `
+        <div class="highlight-item" onclick="openModal('${escAttr(longest.title)}','${escAttr(longest.author)}')">
+          <span class="highlight-k">Longest book read</span>
+          <span class="highlight-v">${escHtml(longest.title)} (${longest.pages} pg)</span>
+        </div>` : ''}
+        <div class="highlight-item">
+          <span class="highlight-k">Average book length</span>
+          <span class="highlight-v">${avgPages} pages</span>
+        </div>
+      </div>
+    </div>
   `;
 }
 
 /* ===== EVENTS ===== */
 function bindEvents() {
-  // Tab navigation
   document.querySelectorAll('.nav-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      ACTIVE_TAB = btn.dataset.tab;
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
-      document.getElementById('tab-' + ACTIVE_TAB).classList.add('active');
-      renderAll();
-    });
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
   });
-  
-  // Search
+
   document.getElementById('searchBox').addEventListener('input', e => {
-    SEARCH = e.target.value.toLowerCase();
+    SEARCH = e.target.value.toLowerCase().trim();
     renderAll();
   });
-  
-  // Status filter
+
   document.getElementById('statusFilter').addEventListener('change', e => {
     STATUS_FILTER = e.target.value;
+    syncQuickChips();
     renderAll();
-    updateFilters();
   });
-  
-  // Rating filter
+
   document.getElementById('ratingFilter').addEventListener('change', e => {
     RATING_FILTER = e.target.value;
     renderAll();
-    updateFilters();
   });
-  
-  // Sort
+
+  document.getElementById('yearFilter').addEventListener('change', e => {
+    YEAR_FILTER = e.target.value;
+    renderAll();
+  });
+
   document.getElementById('sortSelect').addEventListener('change', e => {
     SORT = e.target.value;
     renderAll();
   });
-  
-  // Modal close
+
   document.getElementById('modalOverlay').addEventListener('click', e => {
     if (e.target === e.currentTarget) closeModal();
   });
+
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') closeModal();
+    if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+      e.preventDefault();
+      document.getElementById('searchBox').focus();
+    }
   });
 }
 
-/* ===== FILTERING ===== */
+function switchTab(tab) {
+  ACTIVE_TAB = tab;
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.toggle('active', t.id === 'tab-' + tab));
+  document.getElementById('controlsWrap').style.display = tab === 'insights' ? 'none' : 'block';
+  document.getElementById('quickBar').style.display = tab === 'reviews' ? 'none' : 'flex';
+  renderAll();
+}
+
+function toggleQuick(which) {
+  if (which === 'owned') QUICK.owned = !QUICK.owned;
+  if (which === 'review') QUICK.review = !QUICK.review;
+  if (which === 'fav') QUICK.fav = !QUICK.fav;
+  if (which === 'toread') {
+    STATUS_FILTER = STATUS_FILTER === 'to-read' ? '' : 'to-read';
+    document.getElementById('statusFilter').value = STATUS_FILTER;
+  }
+  syncQuickChips();
+  renderAll();
+}
+
+function syncQuickChips() {
+  document.getElementById('chipOwned').classList.toggle('active', QUICK.owned);
+  document.getElementById('chipReview').classList.toggle('active', QUICK.review);
+  document.getElementById('chipFav').classList.toggle('active', QUICK.fav);
+  document.getElementById('chipToRead').classList.toggle('active', STATUS_FILTER === 'to-read');
+}
+
+function pickRandomBook() {
+  let pool = filterBooks(getTabBaseBooks());
+  if (pool.length === 0) pool = BOOKS.filter(b => b.status === 'to-read');
+  if (pool.length === 0) pool = BOOKS;
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  if (pick) openModal(pick.title, pick.author);
+}
+
+/* ===== FILTERING & SORTING ===== */
+function getTabBaseBooks() {
+  if (ACTIVE_TAB === 'fiction') return getBooksForCategory('Fiction');
+  if (ACTIVE_TAB === 'nonfiction') return getBooksForCategory('Non-Fiction');
+  if (ACTIVE_TAB === 'spirituality') return getBooksForCategory('Spirituality & Religion');
+  return BOOKS;
+}
+
 function filterBooks(books) {
   let filtered = [...books];
-  
   if (SEARCH) {
     filtered = filtered.filter(b =>
       b.title.toLowerCase().includes(SEARCH) ||
@@ -2272,47 +1253,45 @@ function filterBooks(books) {
       (b.review || '').toLowerCase().includes(SEARCH)
     );
   }
-  
-  if (STATUS_FILTER) {
-    filtered = filtered.filter(b => b.status === STATUS_FILTER);
-  }
-  
+  if (STATUS_FILTER) filtered = filtered.filter(b => b.status === STATUS_FILTER);
   if (RATING_FILTER) {
-    filtered = filtered.filter(b => b.rating === parseInt(RATING_FILTER));
+    const r = parseInt(RATING_FILTER, 10);
+    filtered = filtered.filter(b => b.rating >= r && b.rating < r + 1);
   }
-  
+  if (YEAR_FILTER) filtered = filtered.filter(b => (b.date_read || '').startsWith(YEAR_FILTER));
+  if (QUICK.owned) filtered = filtered.filter(b => b.in_collection);
+  if (QUICK.review) filtered = filtered.filter(b => !!b.review);
+  if (QUICK.fav) filtered = filtered.filter(b => (b.shelves || []).includes('favorites'));
   return filtered;
 }
 
 function sortBooks(books) {
   const sorted = [...books];
   switch (SORT) {
+    case 'date-desc':
+      sorted.sort((a,b) => (b.date_read || b.date_added || '').localeCompare(a.date_read || a.date_added || ''));
+      break;
+    case 'rating-desc':
+      sorted.sort((a,b) => (b.rating || 0) - (a.rating || 0) || a.title.localeCompare(b.title));
+      break;
+    case 'rating-asc':
+      sorted.sort((a,b) => (a.rating || 0) - (b.rating || 0) || a.title.localeCompare(b.title));
+      break;
     case 'title':
       sorted.sort((a,b) => a.title.localeCompare(b.title));
       break;
     case 'author':
-      sorted.sort((a,b) => a.author.localeCompare(b.author));
-      break;
-    case 'rating-desc':
-      sorted.sort((a,b) => (b.rating||0) - (a.rating||0));
-      break;
-    case 'rating-asc':
-      sorted.sort((a,b) => (a.rating||0) - (b.rating||0));
-      break;
-    case 'date-desc':
-      sorted.sort((a,b) => (b.date_read||'').localeCompare(a.date_read||''));
+      sorted.sort((a,b) => a.author.localeCompare(b.author) || a.title.localeCompare(b.title));
       break;
     case 'pages-desc':
-      sorted.sort((a,b) => (parseInt(b.pages)||0) - (parseInt(a.pages)||0));
+      sorted.sort((a,b) => (parseInt(b.pages) || 0) - (parseInt(a.pages) || 0));
       break;
   }
   return sorted;
 }
 
 function getBooksForCategory(mainCat) {
-  return BOOKS.filter(b =>
-    (b.classifications || []).some(cl => cl.main === mainCat)
-  );
+  return BOOKS.filter(b => (b.classifications || []).some(cl => cl.main === mainCat));
 }
 
 function getSubCategories(books, mainCat) {
@@ -2334,27 +1313,25 @@ function getSubCategories(books, mainCat) {
 function filterBySubCategory(books, mainCat, subCat) {
   if (!subCat) return books;
   return books.filter(b =>
-    (b.classifications || []).some(cl =>
-      cl.main === mainCat && cl.subs.includes(subCat)
-    )
+    (b.classifications || []).some(cl => cl.main === mainCat && cl.subs.includes(subCat))
   );
 }
 
 /* ===== RENDER ===== */
 function renderAll() {
-  // All Books (overview)
-  const allFiltered = sortBooks(filterBooks(BOOKS));
-  document.getElementById('allBooksCount').textContent = `${allFiltered.length} books`;
-  document.getElementById('allBooksGrid').innerHTML = renderBookCards(allFiltered);
-  
-  // Fiction
-  renderCategoryTab('fiction', 'Fiction');
-  renderCategoryTab('nonfiction', 'Non-Fiction');
-  renderCategoryTab('spirituality', 'Spirituality & Religion');
-  
-  // Reviews
-  if (ACTIVE_TAB === 'reviews') renderReviews();
-  
+  if (ACTIVE_TAB === 'overview') {
+    const allFiltered = sortBooks(filterBooks(BOOKS));
+    document.getElementById('allBooksCount').textContent = `${allFiltered.length} of ${BOOKS.length} books`;
+    document.getElementById('allBooksGrid').innerHTML = renderBookCards(allFiltered);
+  } else if (ACTIVE_TAB === 'fiction') {
+    renderCategoryTab('fiction', 'Fiction');
+  } else if (ACTIVE_TAB === 'nonfiction') {
+    renderCategoryTab('nonfiction', 'Non-Fiction');
+  } else if (ACTIVE_TAB === 'spirituality') {
+    renderCategoryTab('spirituality', 'Spirituality & Religion');
+  } else if (ACTIVE_TAB === 'reviews') {
+    renderReviews();
+  }
   updateFilters();
 }
 
@@ -2362,27 +1339,31 @@ function renderCategoryTab(tabId, mainCat) {
   let books = getBooksForCategory(mainCat);
   const subs = getSubCategories(books, mainCat);
   const activeSub = ACTIVE_SUB[tabId] || '';
-  
-  // Sub pills
+
   const pillsEl = document.getElementById(tabId + 'Pills');
   if (pillsEl) {
     pillsEl.innerHTML =
-      `<button class="sub-pill ${!activeSub ? 'active' : ''}" onclick="setSubFilter('${tabId}','')">All</button>` +
+      `<button class="sub-pill ${!activeSub ? 'active' : ''}" onclick="setSubFilter('${tabId}','')">All (${books.length})</button>` +
       subs.map(([sub, cnt]) =>
-        `<button class="sub-pill ${activeSub === sub ? 'active' : ''}" onclick="setSubFilter('${tabId}','${sub.replace(/'/g, "\\'")}')">${sub} (${cnt})</button>`
+        `<button class="sub-pill ${activeSub === sub ? 'active' : ''}" onclick="setSubFilter('${tabId}','${escAttr(sub)}')">${escHtml(sub)} (${cnt})</button>`
       ).join('');
   }
-  
-  if (activeSub) {
-    books = filterBySubCategory(books, mainCat, activeSub);
-  }
-  
+
+  if (activeSub) books = filterBySubCategory(books, mainCat, activeSub);
   const filtered = sortBooks(filterBooks(books));
   const countEl = document.getElementById(tabId + 'Count');
   if (countEl) countEl.textContent = `${filtered.length} books`;
-  
+
   const gridEl = document.getElementById(tabId + 'Grid');
   if (gridEl) gridEl.innerHTML = renderBookCards(filtered);
+}
+
+function makePlaceholder(title, author, category) {
+  return `<div class="book-placeholder">
+    <div class="ph-cat">${escHtml((category || '').split('/')[0] || 'Book')}</div>
+    <div class="ph-title">${escHtml(title)}</div>
+    <div class="ph-author">${escHtml(author || '')}</div>
+  </div>`;
 }
 
 function renderBookCards(books) {
@@ -2391,41 +1372,41 @@ function renderBookCards(books) {
   }
   return books.map(b => {
     const img = getImageSrc(b);
-    const coverHtml = img
-      ? `<img class="book-cover" src="${img}" alt="${escHtml(b.title)}" loading="lazy" onerror="this.outerHTML=makePlaceholder('${escAttr(b.title)}')">`
-      : `<div class="book-placeholder"><div class="icon">📖</div><div class="ph-title">${escHtml(b.title)}</div></div>`;
-    
+    const coverInner = img
+      ? `<img class="book-cover" src="${img}" alt="${escHtml(b.title)}" loading="lazy" onerror="this.outerHTML=makePlaceholder('${escAttr(b.title)}','${escAttr(b.author)}','${escAttr(b.category)}')">`
+      : makePlaceholder(b.title, b.author, b.category);
+
+    let coverPill = '';
+    if (b.status === 'currently-reading') coverPill = '<span class="cover-pill pill-reading">Reading</span>';
+    else if (b.status === 'to-read') coverPill = '<span class="cover-pill pill-toread">To Read</span>';
+    else if (b.status === 'did-not-finish') coverPill = '<span class="cover-pill pill-dnf">DNF</span>';
+    else if (b.status === 'owned') coverPill = '<span class="cover-pill pill-owned">Owned</span>';
+
+    const isFav = (b.shelves || []).includes('favorites');
+    const favPill = isFav ? '<span class="fav-pill">★ Fav</span>' : '';
+
     let badges = '';
-    if (b.in_collection) badges += '<span class="badge badge-in-collection">In Collection</span>';
-    if (b.tracking_status) {
-      if (b.tracking_status.startsWith('Lent')) badges += '<span class="badge badge-lent">📤 ' + b.tracking_status + '</span>';
-      else if (b.tracking_status === 'Lost') badges += '<span class="badge badge-lost">❌ Lost</span>';
-      else badges += '<span class="badge badge-lent">' + b.tracking_status + '</span>';
-    }
-    if (b.review) badges += '<span class="badge badge-review" onclick="event.stopPropagation();goToReview(\'' + escAttr(b.title) + '\',\'' + escAttr(b.author) + '\')" title="Click to read review">Review</span>';
-    if (getBookQuotes(b)) badges += '<span class="badge badge-quotes" onclick="event.stopPropagation();showQuotes(\'' + escAttr(b.title) + '\',\'' + escAttr(b.author) + '\')" title="See famous quotes">📜 Quotes</span>';
-    if (b.status === 'currently-reading') badges += '<span class="badge badge-reading">Reading</span>';
-    if (b.status === 'to-read') badges += '<span class="badge badge-toread">To Read</span>';
-    
-    // Date display
-    let dateStr = '';
-    if (b.date_read) {
-      dateStr = formatDate(b.date_read);
-    } else if (b.date_added) {
-      dateStr = 'Added ' + formatDate(b.date_added);
-    }
-    
+    if (b.in_collection && b.status !== 'owned') badges += '<span class="badge badge-in-collection">Owned</span>';
+    if (b.review) badges += `<span class="badge badge-review" onclick="event.stopPropagation();goToReview('${escAttr(b.title)}','${escAttr(b.author)}')">Review</span>`;
+
+    const dateStr = b.date_read ? formatDate(b.date_read) : (b.date_added ? 'Added ' + formatDate(b.date_added) : '');
+    const ratingStr = b.rating ? `${stars(b.rating)}${Number.isInteger(b.rating) ? '' : ` <span style="color:var(--text2);font-size:.7rem">${b.rating}</span>`}` : '';
+
     return `
       <div class="book-card" onclick="openModal('${escAttr(b.title)}','${escAttr(b.author)}')">
-        ${coverHtml}
+        <div class="cover-wrap">
+          ${coverInner}
+          ${coverPill}
+          ${favPill}
+        </div>
         <div class="book-info">
           <div class="book-title">${escHtml(b.title)}</div>
           <div class="book-author" onclick="event.stopPropagation();filterByAuthor('${escAttr(b.author)}')">${escHtml(b.author)}</div>
           <div class="book-meta">
-            <span class="book-rating">${stars(b.rating)}</span>
+            <span class="book-rating">${ratingStr}</span>
             <span class="book-badges">${badges}</span>
           </div>
-          ${dateStr ? '<div class="book-date">' + dateStr + '</div>' : ''}
+          ${dateStr ? `<div class="book-date">${dateStr}</div>` : ''}
         </div>
       </div>
     `;
@@ -2435,13 +1416,18 @@ function renderBookCards(books) {
 /* ===== REVIEWS TAB ===== */
 function renderReviews() {
   const reviewBooks = BOOKS.filter(b => b.review);
-  
-  // Apply review-specific rating filter
   let filtered = [...reviewBooks];
   if (REVIEW_RATING_FILTER) {
-    filtered = filtered.filter(b => b.rating === parseInt(REVIEW_RATING_FILTER));
+    const r = parseInt(REVIEW_RATING_FILTER, 10);
+    filtered = filtered.filter(b => b.rating >= r && b.rating < r + 1);
   }
-  // Apply global search filter
+  if (RATING_FILTER) {
+    const r = parseInt(RATING_FILTER, 10);
+    filtered = filtered.filter(b => b.rating >= r && b.rating < r + 1);
+  }
+  if (YEAR_FILTER) {
+    filtered = filtered.filter(b => (b.date_read || '').startsWith(YEAR_FILTER));
+  }
   if (SEARCH) {
     filtered = filtered.filter(b =>
       b.title.toLowerCase().includes(SEARCH) ||
@@ -2450,7 +1436,7 @@ function renderReviews() {
       (b.review || '').toLowerCase().includes(SEARCH)
     );
   }
-  // Sort reviews
+
   switch (REVIEW_SORT) {
     case 'date-desc':
       filtered.sort((a,b) => (b.date_read||b.date_added||'').localeCompare(a.date_read||a.date_added||''));
@@ -2471,150 +1457,75 @@ function renderReviews() {
       filtered.sort((a,b) => a.title.localeCompare(b.title));
       break;
   }
-  
-  // Stats
+
   const totalReviews = reviewBooks.length;
-  const avgReviewLen = Math.round(reviewBooks.reduce((s,b) => s + b.review.length, 0) / totalReviews);
-  const reviewedAuthors = {};
-  reviewBooks.forEach(b => { reviewedAuthors[b.author] = (reviewedAuthors[b.author]||0)+1; });
-  
-  // Rating of reviewed books
-  const avgRating = (reviewBooks.reduce((s,b) => s + (b.rating||0), 0) / totalReviews).toFixed(1);
-  const fiveStarReviews = reviewBooks.filter(b => b.rating === 5).length;
-  
-  // Words count (rough)
   const totalWords = reviewBooks.reduce((s,b) => s + b.review.split(/\s+/).length, 0);
-  
+  const avgRating = totalReviews ? (reviewBooks.reduce((s,b) => s + (b.rating||0), 0) / totalReviews).toFixed(1) : '—';
+  const fiveStarReviews = reviewBooks.filter(b => b.rating === 5).length;
+
   document.getElementById('reviewStats').innerHTML = `
-    <div class="stat-card">
-      <div class="num" style="color:var(--accent2)">${totalReviews}</div>
-      <div class="label">Reviews Written</div>
-    </div>
-    <div class="stat-card">
-      <div class="num" style="color:var(--blue)">${totalWords.toLocaleString()}</div>
-      <div class="label">Total Words Written</div>
-    </div>
-    <div class="stat-card">
-      <div class="num" style="color:var(--gold)">${avgRating}</div>
-      <div class="label">Avg Reviewed Rating</div>
-    </div>
-    <div class="stat-card">
-      <div class="num" style="color:var(--green)">${fiveStarReviews}</div>
-      <div class="label">5-Star Reviews</div>
-    </div>
+    <div class="stat-card"><div class="num" style="color:var(--accent2)">${totalReviews}</div><div class="label">Reviews Written</div></div>
+    <div class="stat-card"><div class="num" style="color:var(--blue)">${totalWords.toLocaleString()}</div><div class="label">Total Words</div></div>
+    <div class="stat-card"><div class="num" style="color:var(--gold)">${avgRating}</div><div class="label">Avg Reviewed Rating</div></div>
+    <div class="stat-card"><div class="num" style="color:var(--green)">${fiveStarReviews}</div><div class="label">5-Star Reviews</div></div>
   `;
-  
-  // Review insights
-  const ratingDist = [5,4,3,2,1].map(r => ({
-    rating: r,
-    count: reviewBooks.filter(b => b.rating === r).length
-  }));
-  const maxRD = Math.max(...ratingDist.map(r => r.count), 1);
-  
-  const topRevAuthors = Object.entries(reviewedAuthors).sort((a,b)=>b[1]-a[1]).slice(0,6);
-  const maxRA = topRevAuthors[0]?.[1] || 1;
-  
-  // Longest reviews
-  const longestReviews = [...reviewBooks].sort((a,b) => b.review.length - a.review.length).slice(0,5);
-  const maxLen = longestReviews[0]?.review.length || 1;
-  
-  document.getElementById('reviewInsights').innerHTML = `
-    <div class="insight-card">
-      <h3>⭐ Reviewed Ratings</h3>
-      ${ratingDist.map(r => `
-        <div class="bar-row" style="cursor:pointer" onclick="setReviewRating('${r.rating}')">
-          <span class="bar-label">${stars(r.rating)}</span>
-          <div class="bar-track"><div class="bar-fill" style="width:${r.count/maxRD*100}%;background:var(--gold)"></div></div>
-          <span class="bar-count">${r.count}</span>
-        </div>
-      `).join('')}
-    </div>
-    <div class="insight-card">
-      <h3>✍️ Most Reviewed Authors</h3>
-      ${topRevAuthors.map(([a,c]) => `
-        <div class="bar-row">
-          <span class="bar-label">${a}</span>
-          <div class="bar-track"><div class="bar-fill" style="width:${c/maxRA*100}%;background:var(--accent)"></div></div>
-          <span class="bar-count">${c}</span>
-        </div>
-      `).join('')}
-    </div>
-    <div class="insight-card">
-      <h3>📝 Longest Reviews</h3>
-      ${longestReviews.map(b => `
-        <div class="bar-row" style="cursor:pointer" onclick="goToReview('${escAttr(b.title)}','${escAttr(b.author)}')">
-          <span class="bar-label" title="${escHtml(b.title)}">${escHtml(b.title.length > 25 ? b.title.slice(0,25)+'…' : b.title)}</span>
-          <div class="bar-track"><div class="bar-fill" style="width:${b.review.length/maxLen*100}%;background:var(--rose)"></div></div>
-          <span class="bar-count">${b.review.length}</span>
-        </div>
-      `).join('')}
-    </div>
-  `;
-  
-  // Rating filter buttons
-  const filtersEl = document.getElementById('reviewFilters');
-  filtersEl.innerHTML = `
-    <span class="review-filter-label">Filter by rating:</span>
+
+  document.getElementById('reviewFilters').innerHTML = `
+    <span class="review-filter-label">Rating:</span>
     <button class="review-filter-btn ${!REVIEW_RATING_FILTER ? 'active' : ''}" onclick="setReviewRating('')">All (${reviewBooks.length})</button>
     ${[5,4,3,2,1].map(r => {
-      const cnt = reviewBooks.filter(b => b.rating === r).length;
+      const cnt = reviewBooks.filter(b => b.rating >= r && b.rating < r + 1).length;
       return cnt > 0 ? `<button class="review-filter-btn ${REVIEW_RATING_FILTER==r ? 'active' : ''}" onclick="setReviewRating('${r}')">${'★'.repeat(r)} (${cnt})</button>` : '';
     }).join('')}
-    <select class="review-sort-select" onchange="REVIEW_SORT=this.value;renderReviews()" id="reviewSortSelect">
+    <select class="review-sort-select" onchange="REVIEW_SORT=this.value;renderReviews()">
       <option value="date-desc" ${REVIEW_SORT==='date-desc'?'selected':''}>Sort: Recent First</option>
       <option value="date-asc" ${REVIEW_SORT==='date-asc'?'selected':''}>Sort: Oldest First</option>
       <option value="rating-desc" ${REVIEW_SORT==='rating-desc'?'selected':''}>Sort: Rating ↓</option>
       <option value="rating-asc" ${REVIEW_SORT==='rating-asc'?'selected':''}>Sort: Rating ↑</option>
       <option value="length-desc" ${REVIEW_SORT==='length-desc'?'selected':''}>Sort: Longest First</option>
-      <option value="title" ${REVIEW_SORT==='title'?'selected':''}>Sort: Title A-Z</option>
+      <option value="title" ${REVIEW_SORT==='title'?'selected':''}>Sort: Title A–Z</option>
     </select>
   `;
-  
-  // Showing count
-  const showingText = REVIEW_RATING_FILTER ? `Showing ${filtered.length} of ${reviewBooks.length} reviews` : `${filtered.length} reviews`;
-  
-  // Review cards
-  document.getElementById('reviewList').innerHTML = (filtered.length === 0
+
+  const showingText = `${filtered.length} of ${reviewBooks.length} reviews`;
+  document.getElementById('reviewList').innerHTML = filtered.length === 0
     ? `<div class="no-results"><div class="big">📭</div><p>No reviews found matching your filters</p></div>`
     : `<div style="color:var(--text2);font-size:.85rem;margin-bottom:4px">${showingText}</div>` +
       filtered.map(b => {
-      const img = getImageSrc(b);
-      const coverHtml = img
-        ? `<img class="review-cover" src="${img}" alt="${escHtml(b.title)}">`
-        : `<div class="review-cover-ph">📖</div>`;
-      const rid = reviewId(b);
-      let dateInfo = '';
-      if (b.date_read) dateInfo = '📅 Read: ' + formatDate(b.date_read);
-      else if (b.date_added) dateInfo = '📅 Added: ' + formatDate(b.date_added);
-      return `
-        <div class="review-card" id="${rid}" onclick="this.classList.toggle('expanded')">
-          <div class="review-header">
-            ${coverHtml}
-            <div class="review-info">
-              <div class="review-book-title">${escHtml(b.title)}</div>
-              <div class="review-book-author">${escHtml(b.author)}</div>
-              <div class="review-rating">${stars(b.rating)}${b.avg_rating ? ' <span style="color:var(--text2);font-size:.75rem">(avg: ' + b.avg_rating + ')</span>' : ''}</div>
-              ${dateInfo ? '<div class="review-date">' + dateInfo + '</div>' : ''}
+        const img = getImageSrc(b);
+        const coverHtml = img
+          ? `<img class="review-cover" src="${img}" alt="${escHtml(b.title)}">`
+          : `<div class="review-cover-ph">📖</div>`;
+        const rid = reviewId(b);
+        const dateInfo = b.date_read ? '📅 Read: ' + formatDate(b.date_read) : (b.date_added ? '📅 Added: ' + formatDate(b.date_added) : '');
+        return `
+          <div class="review-card" id="${rid}" onclick="this.classList.toggle('expanded')">
+            <div class="review-header">
+              ${coverHtml}
+              <div class="review-info">
+                <div class="review-book-title">${escHtml(b.title)}</div>
+                <div class="review-book-author">${escHtml(b.author)}</div>
+                <div class="review-rating">${stars(b.rating)}${b.rating && !Number.isInteger(b.rating) ? ` (${b.rating})` : ''}${b.avg_rating ? ` <span style="color:var(--text2);font-size:.75rem">· avg ${b.avg_rating}</span>` : ''}</div>
+                ${dateInfo ? `<div class="review-date">${dateInfo}</div>` : ''}
+              </div>
             </div>
+            <div class="review-text">${escHtml(b.review)}</div>
+            <div class="review-toggle">Click to expand / collapse</div>
           </div>
-          <div class="review-text">${escHtml(b.review)}</div>
-          <div class="review-toggle">Click to expand/collapse</div>
-        </div>
-      `;
-    }).join(''));
+        `;
+      }).join('');
 }
 
 /* ===== MODAL ===== */
 function openModal(title, author) {
   const book = BOOKS.find(b => b.title === title && b.author === author);
   if (!book) return;
-  
+
   const img = getImageSrc(book);
   const coverHtml = img
     ? `<img class="modal-cover" src="${img}" alt="${escHtml(book.title)}">`
-    : `<div class="modal-cover-placeholder">📖</div>`;
-  
-  // Category tags with colors
+    : `<div class="modal-cover-placeholder">${escHtml(book.title)}</div>`;
+
   const catTags = (book.classifications || []).map(cl => {
     const color = cl.main === 'Fiction' ? 'var(--fiction)' :
                   cl.main === 'Non-Fiction' ? 'var(--nonfiction)' : 'var(--spirituality)';
@@ -2622,56 +1533,57 @@ function openModal(title, author) {
       .map(s => `<span class="modal-cat-tag" style="background:${color}22;color:${color};border:1px solid ${color}44">${escHtml(s)}</span>`);
     return `<span class="modal-cat-tag" style="background:${color}22;color:${color};border:1px solid ${color}44;font-weight:600">${escHtml(cl.main)}</span>` + tags.join('');
   }).join('');
-  
-  // Details
+
   const details = [];
   if (book.pages) details.push(`📄 ${book.pages} pages`);
   if (book.status === 'read') details.push('✅ Read');
   if (book.status === 'currently-reading') details.push('📖 Reading');
   if (book.status === 'to-read') details.push('📋 To Read');
+  if (book.status === 'did-not-finish') details.push('⛔ Did Not Finish');
+  if (book.status === 'owned') details.push('📚 Owned Only');
   if (book.in_collection) details.push(`📦 In Collection${book.condition ? ' · ' + book.condition : ''}`);
-  if (book.tracking_status) details.push(`📍 ${book.tracking_status}`);
-  if (book.avg_rating) details.push(`⭐ Avg: ${book.avg_rating}`);
+  if (book.avg_rating) details.push(`⭐ GR Avg: ${book.avg_rating}`);
   if (book.date_read) details.push(`📅 Read: ${formatDate(book.date_read)}`);
   if (book.date_added) details.push(`📥 Added: ${formatDate(book.date_added)}`);
-  
-  // Search URLs
-  const titleEnc = encodeURIComponent(book.title.replace(/\s*\([^)]*\)\s*$/, ''));
+
+  const shelfTags = (book.shelves || []).map(s =>
+    `<span class="modal-detail" style="border:1px solid var(--border)">🏷️ ${escHtml(s)}</span>`
+  ).join('');
+
+  const titleEnc = encodeURIComponent(stripSeries(book.title));
   const authorEnc = encodeURIComponent(book.author);
-  const goodreadsUrl = `https://www.goodreads.com/search?q=${titleEnc}+${authorEnc}`;
+  const goodreadsUrl = book.book_url || `https://www.goodreads.com/search?q=${titleEnc}+${authorEnc}`;
   const openLibUrl = `https://openlibrary.org/search?q=${titleEnc}&author=${authorEnc}`;
-  const amazonUrl = `https://www.amazon.com/s?k=${titleEnc}+${authorEnc}`;
-  
-  const modal = document.getElementById('modalContent');
-  modal.innerHTML = `
+  const amazonUrl = `https://www.amazon.in/s?k=${titleEnc}+${authorEnc}`;
+
+  document.getElementById('modalContent').innerHTML = `
     <button class="modal-close" onclick="closeModal()">✕</button>
     <div class="modal-header">
       ${coverHtml}
       <div class="modal-title-area">
         <div class="modal-title">${escHtml(book.title)}</div>
         <div class="modal-author">by <a href="javascript:void(0)" onclick="closeModal();filterByAuthor('${escAttr(book.author)}')">${escHtml(book.author)}</a></div>
-        <div style="color:var(--gold);margin-top:8px;font-size:1.1rem">${stars(book.rating)}</div>
+        ${book.rating ? `<div style="color:var(--gold);margin-top:8px;font-size:1.1rem">${stars(book.rating)} <span style="color:var(--text2);font-size:.82rem">(${book.rating}/5)</span></div>` : ''}
         <div class="modal-details">
           ${details.map(d => `<span class="modal-detail">${d}</span>`).join('')}
+          ${shelfTags}
         </div>
       </div>
     </div>
     <div class="modal-body">
       ${catTags ? `<div class="modal-section"><h4>Categories</h4><div class="modal-categories">${catTags}</div></div>` : ''}
       ${book.review ? `<div class="modal-section"><h4>My Review</h4><div class="modal-review">${escHtml(book.review)}</div></div>` : ''}
-      ${getBookQuotes(book) ? `<div class="modal-section"><h4>Famous Quotes</h4><div><a class="modal-link" href="javascript:void(0)" onclick="showQuotes('${escAttr(book.title)}','${escAttr(book.author)}')" style="background:rgba(245,197,66,.1);border-color:rgba(245,197,66,.3);color:var(--gold)">📜 View ${getBookQuotes(book).length} Quotes from this Book</a></div></div>` : ''}
       <div class="modal-section">
         <h4>Links</h4>
-        ${book.review ? `<div style="margin-bottom:8px"><a class="modal-link" href="javascript:void(0)" onclick="closeModal();goToReview('${escAttr(book.title)}','${escAttr(book.author)}')">📝 See full review in Reviews tab</a></div>` : ''}
+        ${book.review ? `<div style="margin-bottom:8px"><a class="modal-link" href="javascript:void(0)" onclick="closeModal();goToReview('${escAttr(book.title)}','${escAttr(book.author)}')">📝 See in Reviews tab</a></div>` : ''}
         <div class="modal-links">
-          <a class="modal-link" href="${goodreadsUrl}" target="_blank" rel="noopener">📚 Goodreads</a>
+          <a class="modal-link" href="${goodreadsUrl}" target="_blank" rel="noopener">📚 ${book.book_url ? 'View on Goodreads' : 'Search Goodreads'}</a>
           <a class="modal-link" href="${openLibUrl}" target="_blank" rel="noopener">📖 Open Library</a>
           <a class="modal-link" href="${amazonUrl}" target="_blank" rel="noopener">🛒 Amazon</a>
         </div>
       </div>
     </div>
   `;
-  
   document.getElementById('modalOverlay').classList.add('open');
   document.body.style.overflow = 'hidden';
 }
@@ -2685,17 +1597,26 @@ function closeModal() {
 function filterByAuthor(author) {
   document.getElementById('searchBox').value = author;
   SEARCH = author.toLowerCase();
-  // Switch to overview to show all results
-  if (ACTIVE_TAB !== 'overview') {
-    document.querySelector('.nav-btn[data-tab="overview"]').click();
-  }
-  renderAll();
+  if (ACTIVE_TAB === 'insights' || ACTIVE_TAB === 'reviews') switchTab('overview');
+  else renderAll();
 }
 
 function filterBySub(sub) {
   document.getElementById('searchBox').value = sub;
   SEARCH = sub.toLowerCase();
-  renderAll();
+  switchTab('overview');
+}
+
+function filterByYear(year) {
+  YEAR_FILTER = year;
+  document.getElementById('yearFilter').value = year;
+  switchTab('overview');
+}
+
+function filterByRating(rating) {
+  RATING_FILTER = String(rating);
+  document.getElementById('ratingFilter').value = String(rating);
+  switchTab('overview');
 }
 
 function setSubFilter(tabId, sub) {
@@ -2708,21 +1629,27 @@ function setReviewRating(rating) {
   renderReviews();
 }
 
+function clearAllFilters() {
+  SEARCH = '';
+  STATUS_FILTER = '';
+  RATING_FILTER = '';
+  YEAR_FILTER = '';
+  QUICK = { owned: false, review: false, fav: false };
+  document.getElementById('searchBox').value = '';
+  document.getElementById('statusFilter').value = '';
+  document.getElementById('ratingFilter').value = '';
+  document.getElementById('yearFilter').value = '';
+  syncQuickChips();
+  renderAll();
+}
+
 function reviewId(book) {
-  // Generate a stable ID from title + author
   return 'review-' + (book.title + '|' + book.author).replace(/[^a-zA-Z0-9]/g, '_').substring(0, 60);
 }
 
 function goToReview(title, author) {
-  // Switch to reviews tab
-  REVIEW_RATING_FILTER = '';  // Clear rating filter to ensure review is visible
-  ACTIVE_TAB = 'reviews';
-  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-  document.querySelector('.nav-btn[data-tab="reviews"]').classList.add('active');
-  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
-  document.getElementById('tab-reviews').classList.add('active');
-  renderReviews();
-  // Find and scroll to the review
+  REVIEW_RATING_FILTER = '';
+  switchTab('reviews');
   const book = BOOKS.find(b => b.title === title && b.author === author && b.review);
   if (book) {
     const rid = reviewId(book);
@@ -2730,26 +1657,21 @@ function goToReview(title, author) {
       const el = document.getElementById(rid);
       if (el) {
         el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        el.classList.add('highlighted');
-        el.classList.add('expanded');
+        el.classList.add('highlighted', 'expanded');
         setTimeout(() => el.classList.remove('highlighted'), 3000);
       }
-    }, 100);
+    }, 80);
   }
 }
 
 function formatDate(dateStr) {
   if (!dateStr) return '';
-  // Input: "2024/04/26" or "2024/04" or similar
   const parts = dateStr.split('/');
   if (parts.length >= 3) {
     const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    const y = parts[0];
     const m = parseInt(parts[1], 10);
     const d = parseInt(parts[2], 10);
-    if (m >= 1 && m <= 12) {
-      return `${months[m-1]} ${d}, ${y}`;
-    }
+    if (m >= 1 && m <= 12) return `${months[m-1]} ${d}, ${parts[0]}`;
   }
   return dateStr;
 }
@@ -2757,33 +1679,34 @@ function formatDate(dateStr) {
 function updateFilters() {
   const container = document.getElementById('activeFilters');
   const tags = [];
+  if (SEARCH) tags.push(`<span class="filter-tag" onclick="document.getElementById('searchBox').value='';SEARCH='';renderAll()"><span class="x">✕</span> "${escHtml(SEARCH)}"</span>`);
   if (STATUS_FILTER) {
-    const label = STATUS_FILTER === 'read' ? 'Read' : STATUS_FILTER === 'currently-reading' ? 'Reading' : 'To Read';
-    tags.push(`<span class="filter-tag" onclick="document.getElementById('statusFilter').value='';STATUS_FILTER='';renderAll();updateFilters()"><span class="x">✕</span> ${label}</span>`);
+    const labels = { 'read': 'Read', 'currently-reading': 'Reading', 'to-read': 'To Read', 'did-not-finish': 'DNF', 'owned': 'Owned Only' };
+    tags.push(`<span class="filter-tag" onclick="document.getElementById('statusFilter').value='';STATUS_FILTER='';syncQuickChips();renderAll()"><span class="x">✕</span> ${labels[STATUS_FILTER] || STATUS_FILTER}</span>`);
   }
-  if (RATING_FILTER) {
-    tags.push(`<span class="filter-tag" onclick="document.getElementById('ratingFilter').value='';RATING_FILTER='';renderAll();updateFilters()"><span class="x">✕</span> ${RATING_FILTER} Stars</span>`);
-  }
+  if (RATING_FILTER) tags.push(`<span class="filter-tag" onclick="document.getElementById('ratingFilter').value='';RATING_FILTER='';renderAll()"><span class="x">✕</span> ${RATING_FILTER}★</span>`);
+  if (YEAR_FILTER) tags.push(`<span class="filter-tag" onclick="document.getElementById('yearFilter').value='';YEAR_FILTER='';renderAll()"><span class="x">✕</span> Year ${YEAR_FILTER}</span>`);
+  if (QUICK.owned) tags.push(`<span class="filter-tag" onclick="toggleQuick('owned')"><span class="x">✕</span> Owned</span>`);
+  if (QUICK.review) tags.push(`<span class="filter-tag" onclick="toggleQuick('review')"><span class="x">✕</span> Has Review</span>`);
+  if (QUICK.fav) tags.push(`<span class="filter-tag" onclick="toggleQuick('fav')"><span class="x">✕</span> Favorites</span>`);
+  if (tags.length > 1) tags.push(`<span class="filter-tag" onclick="clearAllFilters()"><span class="x">✕</span> Clear All</span>`);
   container.innerHTML = tags.join('');
 }
 
 /* ===== UTILS ===== */
 function escHtml(str) {
   if (!str) return '';
-  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 function escAttr(str) {
   if (!str) return '';
-  return str.replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'\\"');
-}
-function makePlaceholder(title) {
-  return `<div class="book-placeholder"><div class="icon">📖</div><div class="ph-title">${escHtml(title)}</div></div>`;
+  return String(str).replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'\\"');
 }
 
 /* ===== FOOTER ===== */
 function buildFooter() {
   document.getElementById('footer').innerHTML =
-    `Built with 📚 · ${BOOKS.length} books · ${BOOKS.filter(b=>b.review).length} reviews · Data-driven from <code>library_data.json</code>`;
+    `Jigar's Books Chronicle · ${BOOKS.length} books · ${BOOKS.filter(b=>b.review).length} reviews · Synced with Goodreads`;
 }
 
 /* ===== START ===== */

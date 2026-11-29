@@ -21,6 +21,7 @@ from collections import defaultdict
 # >>> CONFIGURATION — edit these paths if needed
 # ==========================================================================
 GOODREADS_CSV   = "goodreads_library_export.csv"
+GOODREADS_META  = "goodreads_metadata.json"
 OWNED_BOOKS_TXT = "books.txt"
 OUTPUT_FILE     = "library_data.json"
 
@@ -29,37 +30,6 @@ OUTPUT_FILE     = "library_data.json"
 #     Each entry overrides or adds a book. Set _delete: True to remove.
 # ==========================================================================
 BOOK_OVERRIDES = [
-    # Remove First Lie Wins
-    {"title": "First Lie Wins", "_delete": True},
-
-    # Miguel Street — finished reading
-    {
-        "title": "Miguel Street",
-        "author": "V.S. Naipaul",
-        "rating": 2,
-        "status": "read",
-        "category_override": "Fiction/Literary Fiction",
-        "owned": False,
-        "date_read": "2026/03/01",
-        "date_added": "2026/02/25",
-        "pages": "176",
-        "avg_rating": "3.95",
-    },
-
-    # Problem at Pollensa Bay — currently reading
-    {
-        "title": "Problem at Pollensa Bay and Other Stories",
-        "author": "Agatha Christie",
-        "rating": 0,
-        "status": "currently-reading",
-        "category_override": "Fiction/Mystery",
-        "owned": True,
-        "condition": "Good",
-        "date_added": "2026/03/02",
-        "pages": "272",
-        "avg_rating": "3.67",
-    },
-
     # Example: to change a book's category or rating, add an entry:
     # {"title": "Some Book Title", "rating": 5, "category_override": "Fiction/Thriller"},
 ]
@@ -75,17 +45,17 @@ MAIN_CATEGORIES = {
         "Fiction", "Magical Realism", "Mythology", "Horror", "Fantasy",
         "Short Stories", "Classics", "Science Fiction", "Humor", "Satire",
         "Dystopian", "Historical", "Thriller", "Literary Fiction",
-        "Sci-Fi", "Mystery", "Romance", "Adventure", "Fable",
+        "Philosophical Fiction", "Sci-Fi", "Mystery", "Romance", "Adventure", "Fable",
     ],
     "Non-Fiction": [
         "Non-Fiction", "History", "Science", "Philosophy", "Psychology",
         "Neuroscience", "Programming", "Finance", "Futurology", "Nature",
         "Geography", "Politics", "Biography", "Self-Help", "Memoir",
-        "Economics", "Business", "Technology", "Health",
+        "Economics", "Business", "Technology", "Health", "Hindu Mythology",
     ],
     "Spirituality & Religion": [
         "Spirituality", "Religion", "Inspirational", "Poetry",
-        "Yoga", "Meditation", "Vedanta", "Gita",
+        "Yoga", "Meditation", "Vedanta", "Gita", "Hindu Mythology",
     ],
 }
 
@@ -97,7 +67,7 @@ CATEGORY_ASSIGNMENTS = {
     "Dance Dance Dance": "Fiction/Magical Realism",
     "Never Let Me Go": "Fiction/Literary Fiction",
     "Don't Lose Your Mind, Lose Your Weight": "Non-Fiction/Health",
-    "Siddhartha": "Fiction/Philosophy",
+    "Siddhartha": "Fiction/Philosophical Fiction",
     "The Myth of Sisyphus": "Non-Fiction/Philosophy",
     "The Hitchhiker's Guide to the Galaxy": "Fiction/Science Fiction/Humor",
     "The Ocean of Churn": "Non-Fiction/History",
@@ -113,7 +83,7 @@ CATEGORY_ASSIGNMENTS = {
     "Fahrenheit 451": "Fiction/Dystopian",
     "Dracula": "Fiction/Classics",
     "The Krishna Key": "Fiction/Thriller",
-    "Krishna's Secret": "Fiction/Mythology",
+    "Krishna's Secret": "Non-Fiction/Hindu Mythology",
     "Keepers of the Kalachakra": "Fiction/Thriller",
     "Ikigai": "Non-Fiction/Self-Help/Philosophy",
     "Land of the Seven Rivers": "Non-Fiction/History/Geography",
@@ -141,7 +111,7 @@ CATEGORY_ASSIGNMENTS = {
     "Digital Fortress": "Fiction/Thriller",
     "Rich Dad's Cashflow Quadrant": "Non-Fiction/Finance",
     "Illusions": "Fiction/Spirituality",
-    "The Stranger": "Fiction/Philosophy",
+    "The Stranger": "Fiction/Philosophical Fiction",
     "The Mahabharata Secret": "Fiction/Thriller",
     "Jonathan Livingston Seagull": "Fiction/Fable/Spirituality",
     "Service With a Smile": "Fiction/Humor",
@@ -157,7 +127,7 @@ CATEGORY_ASSIGNMENTS = {
     "Of Counsel": "Non-Fiction/Economics",
     "The Girl in Blue": "Fiction/Humor",
     "The Master and Margarita": "Fiction/Classics",
-    "Shunya": "Spirituality/Memoir",
+    "Shunya": "Fiction/Spirituality",
     "Good Omens": "Fiction/Fantasy/Humor",
     "The Palace of Illusions": "Fiction/Mythology",
     "The Peshwa": "Fiction/Historical",
@@ -198,7 +168,7 @@ CATEGORY_ASSIGNMENTS = {
     "The Sceptical Patriot": "Non-Fiction/History",
     "Harry Potter and the Half-Blood Prince": "Fiction/Fantasy",
     "Plaster City": "Fiction/Thriller",
-    "This Book Does Not Exist": "Fiction/Philosophy",
+    "This Book Does Not Exist": "Fiction/Literary Fiction",
     "I Am the Messenger": "Fiction/Literary Fiction",
     "A Painted House": "Fiction/Literary Fiction",
     "Keep off the Grass": "Fiction/Literary Fiction",
@@ -237,7 +207,7 @@ CATEGORY_ASSIGNMENTS = {
     "Catch-22": "Fiction/Satire",
     "Anything for You, Ma'am": "Fiction/Romance",
     "Harry Potter and the Prisoner of Azkaban": "Fiction/Fantasy",
-    "The Fountainhead": "Fiction/Philosophy",
+    "The Fountainhead": "Fiction/Philosophical Fiction",
     "False Impression": "Fiction/Thriller",
     "The Celestial Bed": "Fiction/Thriller",
     "The Last Don": "Fiction/Thriller",
@@ -385,6 +355,22 @@ CATEGORY_ASSIGNMENTS = {
     "The Hitchhiker's Guide to the Galaxy (Hitchhiker's Guide to the Galaxy, #1)": "Fiction/Science Fiction/Humor",
     "The Hitchhiker's Guide to the Galaxy (The Hitchhiker's Guide to the Galaxy, #1)": "Fiction/Science Fiction/Humor",
     "The Ultimate Hitchhiker's Guide to the Galaxy (Hitchhiker's Guide to the Galaxy, #1-5)": "Fiction/Science Fiction/Humor",
+    # 2026 Goodreads additions & normalized titles
+    "The Midnight Library": "Fiction/Magical Realism",
+    "First Lie Wins": "Fiction/Thriller",
+    "Dark Matter": "Fiction/Science Fiction/Thriller",
+    "The Unexpected Guest": "Fiction/Mystery",
+    "Days at the Morisaki Bookshop": "Fiction/Literary Fiction",
+    "Pigs Have Wings": "Fiction/Humor",
+    "The Small Bachelor": "Fiction/Humor",
+    "Verity": "Fiction/Thriller",
+    "The Art of Spending Money": "Non-Fiction/Finance",
+    "Problem at Pollensa Bay and Other Stories": "Fiction/Mystery/Short Stories",
+    "Rich Dad Poor Dad": "Non-Fiction/Finance",
+    "Rich Dad, Poor Dad": "Non-Fiction/Finance",
+    "The Firm": "Fiction/Thriller",
+    "Brida": "Fiction/Spirituality",
+    "Galapagos": "Fiction/Satire/Science Fiction",
 }
 
 # ==========================================================================
@@ -397,12 +383,38 @@ def clean_review(text):
     text = re.sub(r'<[^>]+>', '', text)
     return text.strip()
 
+def clean_author(author):
+    """Collapse extra internal whitespace in author names."""
+    return re.sub(r'\s+', ' ', author or '').strip()
+
+def parse_rating(val):
+    """Parse Goodreads rating (supports integers and half-stars like 2.5)."""
+    try:
+        r = float(str(val or '0').strip())
+    except ValueError:
+        return 0
+    return int(r) if r.is_integer() else r
+
 def strip_series(title):
-    """Strip series info like '(Blandings Castle, #6)' from title."""
-    return re.sub(r'\s*\([^)]*#\d+[^)]*\)\s*$', '', title).strip()
+    """Strip series info like '(Blandings Castle, #6)' or '(Penguin Readers, Level 5)' from title."""
+    t = re.sub(r'\s*\([^)]*#\d+[^)]*\)\s*$', '', title).strip()
+    t = re.sub(r'\s*\([^)]*Level \d+[^)]*\)\s*$', '', t, flags=re.IGNORECASE).strip()
+    return t
 
 def normalize_title(title):
-    return re.sub(r'[^\w\s]', '', title.lower()).strip()
+    return re.sub(r'[^\w\s]', '', normalize_quotes(title).lower()).strip()
+
+def base_match_title(title):
+    """Canonical base title for matching owned books and deduplicating editions."""
+    t = strip_series(normalize_quotes(title)).split(':')[0]
+    t = re.sub(r'[^\w\s]', ' ', t.lower())
+    t = re.sub(r'\s+', ' ', t).strip()
+    t = re.sub(r'^(the|a|an)\s+', '', t)
+    return t
+
+def author_lastname(author):
+    parts = re.sub(r'[^\w\s]', ' ', clean_author(author).lower()).split()
+    return parts[-1] if parts else ''
 
 def normalize_quotes(s):
     """Normalize curly/smart quotes to straight ASCII quotes."""
@@ -423,13 +435,14 @@ def lookup_category(title):
     if stripped in CATEGORY_ASSIGNMENTS:
         return CATEGORY_ASSIGNMENTS[stripped]
     
-    # Try matching by removing subtitle after colon
-    base = title_n.split(':')[0].strip()
-    if base in CATEGORY_ASSIGNMENTS:
-        return CATEGORY_ASSIGNMENTS[base]
-    base2 = stripped.split(':')[0].strip()
-    if base2 in CATEGORY_ASSIGNMENTS:
-        return CATEGORY_ASSIGNMENTS[base2]
+    # Try matching by removing subtitle after colon or em-dash
+    for sep in [':', '—', '–']:
+        base = title_n.split(sep)[0].strip()
+        if base in CATEGORY_ASSIGNMENTS:
+            return CATEGORY_ASSIGNMENTS[base]
+        base2 = stripped.split(sep)[0].strip()
+        if base2 in CATEGORY_ASSIGNMENTS:
+            return CATEGORY_ASSIGNMENTS[base2]
     return ''
 
 def classify_book(category_string):
@@ -460,33 +473,48 @@ def classify_book(category_string):
     return results
 
 def main():
+    # --- 0. Load preserved Goodreads metadata (urls, avg_ratings) ---
+    gr_meta = {}
+    if os.path.exists(GOODREADS_META):
+        with open(GOODREADS_META, 'r', encoding='utf-8') as f:
+            gr_meta = json.load(f)
+
     # --- 1. Read Goodreads CSV ---
     gr_books = []
     reviews = {}
     if os.path.exists(GOODREADS_CSV):
         with open(GOODREADS_CSV, 'r', encoding='utf-8') as f:
             for row in csv.DictReader(f):
+                book_id = (row.get('Book Id') or '').strip()
                 title = row.get('Title', '').strip()
-                author = row.get('Author', '').strip()
-                rating = int(row.get('My Rating', '0') or '0')
+                author = clean_author(row.get('Author', ''))
+                rating = parse_rating(row.get('My Rating', '0'))
                 shelf = row.get('Exclusive Shelf', '').strip()
                 review_text = row.get('My Review', '').strip()
                 date_read = row.get('Date Read', '').strip()
                 date_added = row.get('Date Added', '').strip()
                 pages = row.get('Number of Pages', '').strip()
-                avg_rating = row.get('Average Rating', '').strip()
+                meta_entry = gr_meta.get(book_id, {})
+                avg_rating = row.get('Average Rating', '').strip() or meta_entry.get('avg_rating', '')
+                book_url = meta_entry.get('book_url', '') or (f"https://www.goodreads.com/book/show/{book_id}" if book_id else '')
 
-                status = shelf if shelf in ('read', 'currently-reading', 'to-read') else 'read'
+                raw_shelves = [s.strip() for s in (row.get('Bookshelves', '') or '').split(',') if s.strip()]
+                custom_shelves = [s for s in raw_shelves if s not in ('read', 'currently-reading', 'to-read', 'did-not-finish')]
+
+                status = shelf if shelf in ('read', 'currently-reading', 'to-read', 'did-not-finish') else 'read'
 
                 gr_books.append({
+                    "book_id": book_id,
                     "title": title,
                     "author": author,
                     "rating": rating,
                     "status": status,
+                    "shelves": custom_shelves,
                     "date_read": date_read,
                     "date_added": date_added,
                     "pages": pages,
                     "avg_rating": avg_rating,
+                    "book_url": book_url,
                 })
 
                 if review_text:
@@ -494,59 +522,56 @@ def main():
     else:
         print(f"WARNING: {GOODREADS_CSV} not found")
 
-    # --- 2. Read owned books ---
-    owned_books = []
-    if os.path.exists(OWNED_BOOKS_TXT):
-        with open(OWNED_BOOKS_TXT, 'r', encoding='utf-8') as f:
-            lines = f.read().strip().split('\n')
-        # Parse: "Title - Author" or CSV-like
-        for line in lines:
-            line = line.strip()
-            if not line:
-                continue
-            # books.txt is likely just a list; owned CSV is embedded in old HTML
-            # We'll handle it as simple lines
-            owned_books.append(line)
-    # We still have the CSV embedded in the old data — use the owned data from it
-    # For now, owned data comes from the built-in ownedBooksData
-
-    # --- 3. Read owned books CSV (inline) ---
+    # --- 2. Read owned books CSV ---
     owned_csv_path = "owned_books.csv"
-    owned_map = {}  # normalized_title -> {title, author, category, condition}
+    owned_list = []
     if os.path.exists(owned_csv_path):
         with open(owned_csv_path, 'r', encoding='utf-8') as f:
             reader = csv.DictReader(f)
             for row in reader:
                 t = row.get('Title', '').strip()
-                owned_map[normalize_title(t)] = {
+                if not t:
+                    continue
+                owned_list.append({
                     "title": t,
-                    "author": row.get('Author', '').strip(),
+                    "author": clean_author(row.get('Author', '')),
                     "category": row.get('Category', '').strip(),
                     "condition": row.get('Condition', '').strip(),
-                }
+                })
     else:
         print(f"NOTE: {owned_csv_path} not found — using only Goodreads data for merging")
 
+    def find_owned_match(title, author):
+        """Match a Goodreads book against owned_books.csv robustly."""
+        nt = normalize_title(title)
+        bt = base_match_title(title)
+        ln = author_lastname(author)
+        for idx, ob in enumerate(owned_list):
+            obt = base_match_title(ob['title'])
+            oln = author_lastname(ob['author'])
+            # Exact normalized title match
+            if normalize_title(ob['title']) == nt:
+                return idx, ob
+            # Base title match (ignoring leading articles, series, subtitles) + author last name or fuzzy spelling
+            if bt and bt == obt:
+                # Keep distinct translations like Bhagavad Gita (translated) vs Bhagavad Gita
+                if '(translated)' in ob['title'].lower() or '(gujarati)' in ob['title'].lower():
+                    continue
+                if oln == ln or (len(oln) > 4 and len(ln) > 4 and oln[:6] == ln[:6]):
+                    return idx, ob
+        return None, None
+
     # --- 4. Merge books ---
     all_books = []
-    seen_normalized = set()
+    matched_owned_indices = set()
     deletions = {o['title'].lower() for o in BOOK_OVERRIDES if o.get('_delete')}
     override_map = {}
     additions = []
     for o in BOOK_OVERRIDES:
         if o.get('_delete'):
             continue
-        # Check if it's an existing book override or a new addition
-        found = False
-        for gb in gr_books:
-            if gb['title'].lower() == o['title'].lower():
-                found = True
-                break
-        if not found:
-            for nt, ob in owned_map.items():
-                if ob['title'].lower() == o['title'].lower():
-                    found = True
-                    break
+        found = any(gb['title'].lower() == o['title'].lower() for gb in gr_books) or \
+                any(ob['title'].lower() == o['title'].lower() for ob in owned_list)
         if found:
             override_map[o['title'].lower()] = o
         else:
@@ -556,10 +581,11 @@ def main():
     for gb in gr_books:
         if gb['title'].lower() in deletions:
             continue
-        nt = normalize_title(gb['title'])
-        seen_normalized.add(nt)
 
-        owned_info = owned_map.get(nt)
+        oidx, owned_info = find_owned_match(gb['title'], gb['author'])
+        if oidx is not None:
+            matched_owned_indices.add(oidx)
+
         cat = lookup_category(gb['title'])
         if not cat and owned_info:
             cat = owned_info.get('category', '')
@@ -579,7 +605,7 @@ def main():
 
         book = {
             "title": gb['title'],
-            "author": ovr.get('author', gb['author']),
+            "author": clean_author(ovr.get('author', gb['author'])),
             "rating": gb['rating'],
             "status": gb['status'],
             "category": cat,
@@ -592,15 +618,18 @@ def main():
             "pages": gb.get('pages', ''),
             "avg_rating": gb.get('avg_rating', ''),
         }
+        if gb.get('shelves'):
+            book["shelves"] = gb['shelves']
+        if gb.get('book_url'):
+            book["book_url"] = gb['book_url']
         all_books.append(book)
 
     # Process owned-only books not in Goodreads
-    for nt, ob in owned_map.items():
-        if nt in seen_normalized:
+    for idx, ob in enumerate(owned_list):
+        if idx in matched_owned_indices:
             continue
         if ob['title'].lower() in deletions:
             continue
-        seen_normalized.add(nt)
 
         cat = lookup_category(ob['title']) or ob.get('category', 'Unknown')
         ovr = override_map.get(ob['title'].lower(), {})
@@ -676,25 +705,27 @@ def main():
                 merged['pages'] = b['pages']
             if b.get('avg_rating') and not merged.get('avg_rating'):
                 merged['avg_rating'] = b['avg_rating']
-            # Merge status: read > currently-reading > to-read > owned
-            status_priority = {'read': 4, 'currently-reading': 3, 'to-read': 2, 'owned': 1}
+            if b.get('book_url') and not merged.get('book_url'):
+                merged['book_url'] = b['book_url']
+            if b.get('shelves'):
+                existing_s = merged.get('shelves', [])
+                merged['shelves'] = sorted(set(existing_s) | set(b['shelves']))
+            # Merge status: read > currently-reading > did-not-finish > to-read > owned
+            status_priority = {'read': 5, 'currently-reading': 4, 'did-not-finish': 3, 'to-read': 2, 'owned': 1}
             if status_priority.get(b['status'], 0) > status_priority.get(merged['status'], 0):
                 merged['status'] = b['status']
         return merged
 
     # Group by normalized base title + author, merge entries
     def dedup_key(b):
-        t = re.sub(r'\s*\([^)]*\)\s*$', '', b['title']).strip().lower()
-        # Also normalize curly quotes
-        t = t.replace('\u2018', "'").replace('\u2019', "'").replace('\u201c', '"').replace('\u201d', '"')
-        return (t, b['author'].lower())
+        t = strip_series(normalize_quotes(b['title'])).strip().lower()
+        return (t, clean_author(b['author']).lower())
 
     def dedup_key_colon(b):
         """More aggressive: also strip subtitle after colon."""
-        t = re.sub(r'\s*\([^)]*\)\s*$', '', b['title']).strip().lower()
-        t = t.replace('\u2018', "'").replace('\u2019', "'").replace('\u201c', '"').replace('\u201d', '"')
+        t = strip_series(normalize_quotes(b['title'])).strip().lower()
         t = t.split(':')[0].strip()
-        return (t, b['author'].lower())
+        return (t, clean_author(b['author']).lower())
 
     # First pass: exact base title dedup
     groups = defaultdict(list)
@@ -755,6 +786,7 @@ def main():
     print(f"  Read:           {statuses.get('read', 0)}")
     print(f"  Reading:        {statuses.get('currently-reading', 0)}")
     print(f"  To Read:        {statuses.get('to-read', 0)}")
+    print(f"  Did Not Finish: {statuses.get('did-not-finish', 0)}")
     print(f"  Owned only:     {statuses.get('owned', 0)}")
     print(f"  ---")
     for mc, count in sorted(mains.items(), key=lambda x: -x[1]):

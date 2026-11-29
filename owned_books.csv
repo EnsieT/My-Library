@@ -13,14 +13,14 @@ Guards! Guards!,Terry Pratchett,Fiction/Fantasy,Good
 Land of the Seven Rivers,Sanjeev Sanyal,Non-Fiction/History/Geography,Good
 Chaos,James Gleick,Non-Fiction/Science,Good
 A Twist in the Tale,Jeffrey Archer,Fiction/Short Stories,Moderate
-,Paulo Coelho,Fiction/Spirituality,Good
+Brida,Paulo Coelho,Fiction/Spirituality,Good
 The Bhagavad Gita (translated),Bibek Debroy,Spirituality/Religion,Good
-Hatha Yoga Upanishad,Unknown/Swami,Spirituality/Religion,Moderate
+Hatha Yoga Upanishad,Traditional,Spirituality/Religion,Moderate
 Vedanta: Book of Definitions Upanishad,Swami Krishnananda,Spirituality/Religion,Good
 Death and the Ashtavakra Gita,Bibek Debroy & Hindol Sengupta,Spirituality/Religion,Good
 White Nights,Fyodor Dostoevsky,Fiction/Classics,Moderate
 Autobiography of a Yogi,Paramahansa Yogananda,Biography/Spirituality,Good
-Rumi,Farrukh Dhondy (possibly poems by Rumi),Poetry/Spirituality,Good
+Rumi,Farrukh Dhondy,Poetry/Spirituality,Good
 As a Man Thinketh,James Allen,Self-Help/Philosophy,Good
 Nirvana: The Last Nightmare,Osho,Spirituality/Philosophy,Good
 Joy: The Happiness That Comes from Within,Osho,Self-Help/Spirituality,Good
@@ -38,7 +38,7 @@ The Ultimate Hitchhiker's Guide to the Galaxy,Douglas Adams,Fiction/Science Fict
 Spark with Python,Atul Dev,Non-Fiction/Programming,Good
 Catch-22,Joseph Heller,Fiction/Satire,Moderate
 1984,George Orwell,Fiction/Dystopian,Moderate
-,Kurt Vonnegut,Fiction/Satire,Moderate
+Galapagos,Kurt Vonnegut,Fiction/Satire,Moderate
 Wodehouse at Blandings,P.G. Wodehouse,Fiction/Humor,Moderate
 Something Fresh,P.G. Wodehouse,Fiction/Humor,Moderate
 Full Moon,P.G. Wodehouse,Fiction/Humor,Moderate
@@ -60,4 +60,4 @@ A Column of Fire,Ken Follett,Fiction/Historical,Good
 Revolutionaries,Sanjeev Sanyal,Non-Fiction/History,Good
 The Selfish Gene (40th Anniversary Edition),Richard Dawkins,Non-Fiction/Science,Good
 Raavan: Enemy of Aryavarta (Gujarati),Amish Tripathi,Fiction/Mythology,Good
-Bhagavad Gita (Gujarati),Amish Tripathi,Spirituality/Religion,Good
+Bhagavad Gita (Gujarati),Vyasa (Gujarati Edition),Spirituality/Religion,Good
