@@ -1444,15 +1444,15 @@
                     </p>
                     <div style="background: #f7fafc; padding: 15px; border-radius: 5px; margin-bottom: 15px; font-size: 0.9em;">
                         <strong>Steps to get your token:</strong><br>
-                        1. Go to <a href="https://github.com/settings/tokens" target="_blank">GitHub Settings → Personal access tokens</a><br>
-                        2. Click "Generate new token (classic)"<br>
-                        3. Select scopes: <code>repo</code> (full control of private repositories)<br>
+                        1. Go to <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener noreferrer">GitHub Settings → Fine-grained tokens</a><br>
+                        2. Click "Generate new token" and select <strong>Only select repositories → My-Library</strong><br>
+                        3. Under Repository permissions, set <code>Contents</code> to <strong>Read and write</strong><br>
                         4. Generate and copy the token<br>
-                        5. Paste it below (only stored in browser memory)
+                        5. Paste it below (stored only in this tab's session storage)
                     </div>
                     <div class="form-group">
                         <label>GitHub Personal Access Token:</label>
-                        <input type="password" id="tokenInput" placeholder="ghp_xxxxxxxxxxxx...">
+                        <input type="password" id="tokenInput" placeholder="github_pat_...">
                     </div>
                     <button class="btn-success" onclick="saveToken()" style="width: 100%; margin-bottom: 10px;">Save Token</button>
                     <button class="btn-secondary" onclick="document.getElementById('githubAuthModal').remove()" style="width: 100%;">Cancel</button>
