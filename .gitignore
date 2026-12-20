@@ -27,3 +27,8 @@ Thumbs.db
 # library_data.json - keep (generated but represents final dedup state)
 # image_mapping.json - keep (tracks successful downloads)
 # reviews_data.json - keep (generated output)
+
+# Environment files
+.env
+.env.*
+!.env.example
